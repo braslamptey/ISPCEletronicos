@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCs Gamer | Angola Tech Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-banner">
+        <div class="container">
+            <p>🎓 ESTUDANTE ISPCAÁLA TEM 10% OFF • PARCELE EM 3X • GARANTIA 6 MESES</p>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-row">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-microchip"></i>
+                   <span>ISPC<span class="logo-highlight">Eletrónicos</span></span>
+                </a>
+                <div class="header-actions">
+                    <a href="index.html" class="user-btn"><i class="fas fa-home"></i> <span>Início</span></a>
+                    <button class="user-btn" id="userBtn" onclick="window.location.href='login.html'">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Entrar</span>
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="produtos-header">
+        <h1>🎮 PCs Gamer</h1>
+        <p>Máquinas de alta performance para games e estudos</p>
+    </div>
+
+    <div class="container">
+        <div class="produtos-grid" id="produtosGrid"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Angola Tech Store | 🎓 Parceiro ISPCAÁLA</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Carrinho</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0,00 Kz</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn">
+                <i class="fab fa-whatsapp"></i> Finalizar Compra
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <a href="https://wa.me/244928533396" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="carrinho.js"></script>
+    <script>
+        // Produtos PCs Gamer
+        const produtos = [
+            {
+                id: 1,
+                nome: "PC Gamer Nitro X",
+                preco: 459999.00,
+                
+                parcela: "3x de 153.333,00 Kz",
+                descricao: "Ryzen 5 5600G, 16GB RAM DDR4, SSD 480GB, GTX 1660 Super 6GB",
+                imagem: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=300&h=200&fit=crop",
+                badge: "🔥 Mais Vendido"
+            },
+            {
+                id: 2,
+                nome: "PC Gamer Inferno Pro",
+                preco: 789999.00,
+                
+                parcela: "3x de 263.333,00 Kz",
+                descricao: "Intel i7 12700F, 32GB DDR5, SSD 1TB NVMe, RTX 3060 12GB",
+                imagem: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=300&h=200&fit=crop",
+                badge: "⚡ Potência Total"
+            },
+            {
+                id: 3,
+                nome: "PC Gamer Storm Entry",
+                preco: 299999.00,
+                
+                parcela: "3x de 100.000,00 Kz",
+                descricao: "Ryzen 5 4600G, 8GB RAM, SSD 240GB, Vega 7 integrada",
+                imagem: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=300&h=200&fit=crop",
+                badge: "💰 Melhor Custo"
+            },
+            {
+                id: 4,
+                nome: "PC Gamer Ultra 4K",
+                preco: 1249999.00,
+                
+                parcela: "3x de 416.666,33 Kz",
+                descricao: "Ryzen 9 7950X, 64GB DDR5, SSD 2TB NVMe, RTX 4080 16GB",
+                imagem: "https://s13emagst.akamaized.net/products/71591/71590736/images/res_dc4fd5eb6e6a4d0d3b74221e05234850.jpg",
+                badge: "👑 Premium"
+            },
+            {
+    id: 26,
+    nome: "PC Gamer White Edition",
+    preco: 659999.00,
+    parcela: "3x de 220.000,00 Kz",
+    descricao: "Ryzen 7 5800X, 32GB DDR4, SSD 1TB, RTX 3070, Gabinete Branco",
+    imagem: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=300&h=200&fit=crop",
+    badge: "🤍 Full White"
+},
+{
+    id: 27,
+    nome: "PC Gamer Compact Mini ITX",
+    preco: 529999.00,
+    parcela: "3x de 176.666,33 Kz",
+    descricao: "i5 13400F, 16GB DDR5, SSD 1TB NVMe, RTX 4060, Gabinete SFF",
+    imagem: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=300&h=200&fit=crop",
+    badge: "📦 Compacto"
+},
+{
+    id: 28,
+    nome: "PC Workstation Render",
+    preco: 1899999.00,
+    parcela: "3x de 633.333,00 Kz",
+    descricao: "Threadripper 3960X, 64GB DDR4, SSD 2TB, RTX 4090 24GB",
+    imagem: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=300&h=200&fit=crop",
+    badge: "🚀 Workstation"
+},
+{
+    id: 29,
+    nome: "PC Gamer RGB Liquid",
+    preco: 899999.00,
+    parcela: "3x de 300.000,00 Kz",
+    descricao: "i9 13900K, 32GB DDR5, SSD 2TB, RTX 4070 Ti, Water Cooler 360mm",
+    imagem: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=300&h=200&fit=crop",
+    badge: "💧 Water Cooled"
+},
+{
+    id: 30,
+    nome: "PC Gamer Dual Monitor",
+    preco: 729999.00,
+    parcela: "3x de 243.333,00 Kz",
+    descricao: "Ryzen 7 7700X, 16GB DDR5, SSD 1TB, RTX 4060 Ti + Monitor 24\"",
+    imagem: "https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=300&h=200&fit=crop",
+    badge: "🖥️🖥️ Kit"
+}
+        ];
+
+        function renderizarProdutos() {
+            const grid = document.getElementById('produtosGrid');
+            grid.innerHTML = produtos.map(produto => `
+                <div class="produto-card">
+                    <div class="produto-img">
+                        <img src="${produto.imagem}" alt="${produto.nome}" loading="lazy">
+                        ${produto.badge ? `<span class="produto-badge">${produto.badge}</span>` : ''}
+                    </div>
+                    <div class="produto-info">
+                        <h3 class="produto-titulo">${produto.nome}</h3>
+                        <p class="produto-desc">${produto.descricao}</p>
+                        <div class="produto-preco">${produto.preco.toLocaleString('pt-AO')} Kz</div>
+                        ${produto.precoAntigo ? `<div class="preco-antigo">De: ${produto.precoAntigo.toLocaleString('pt-AO')} Kz</div>` : ''}
+                        <div class="parcelamento">${produto.parcela}</div>
+                        <div class="garantia"><i class="fas fa-shield-alt"></i> Garantia de 6 meses</div>
+                        <button class="btn-comprar" onclick="adicionarAoCarrinho(${produto.id}, '${produto.nome}', ${produto.preco}, '${produto.imagem}')">
+                            <i class="fas fa-cart-plus"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderizarProdutos);
+    </script>
+</body>
+</html>

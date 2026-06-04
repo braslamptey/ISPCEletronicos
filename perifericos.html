@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periféricos | Angola Tech Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-banner">
+        <div class="container">
+            <p>🎓 ESTUDANTE ISPCAÁLA TEM 10% OFF • PARCELE EM 3X • GARANTIA 6 MESES</p>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-row">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-microchip"></i>
+                   <span>ISPC<span class="logo-highlight">Eletrónicos</span></span>
+                </a>
+                <div class="header-actions">
+                    <a href="index.html" class="user-btn"><i class="fas fa-home"></i> <span>Início</span></a>
+                    <button class="user-btn" onclick="window.location.href='login.html'">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Entrar</span>
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="produtos-header">
+        <h1>⌨️ Periféricos e Acessórios</h1>
+        <p>Teclados, mouses, headsets, cadeiras gamer e mais</p>
+    </div>
+
+    <div class="container">
+        <div class="produtos-grid" id="produtosGrid"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Angola Tech Store | 🎓 Parceiro ISPCAÁLA</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Carrinho</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0,00 Kz</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn">
+                <i class="fab fa-whatsapp"></i> Finalizar Compra
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <a href="https://wa.me/244928533396" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="carrinho.js"></script>
+    <script>
+        const produtos = [
+            {
+                id: 9,
+                nome: "Teclado Mecânico RGB",
+                preco: 24999.00,
+                
+                parcela: "3x de 8.333,00 Kz",
+                descricao: "Switch Blue, RGB Rainbow, ABNT2, Anti-Ghosting",
+                imagem: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&h=200&fit=crop",
+                badge: "🎮 Gamer"
+            },
+            {
+                id: 10,
+                nome: "Mouse Gamer Pro",
+                preco: 14999.00,
+                
+                parcela: "3x de 5.000,00 Kz",
+                descricao: "6400 DPI, 7 botões programáveis, RGB",
+                imagem: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=300&h=200&fit=crop",
+                badge: null
+            },
+            {
+                id: 11,
+                nome: "Headset Gamer 7.1",
+                preco: 34999.00,
+               
+                parcela: "3x de 11.666,33 Kz",
+                descricao: "Surround 7.1, Mic Noise Cancelling, RGB",
+                imagem: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&h=200&fit=crop",
+                badge: "🔊 Som Premium"
+            },
+            {
+                id: 12,
+                nome: "Cadeira Gamer Ergonômica",
+                preco: 149999.00,
+                
+                parcela: "3x de 50.000,00 Kz",
+                descricao: "Reclinável até 180°, Apoio de cabeça e lombar",
+                imagem: "https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=300&h=200&fit=crop",
+                badge: "🪑 Premium"
+            },
+            {
+                id: 13,
+                nome: "Mousepad XXL RGB",
+                preco: 8999.00,
+                
+                parcela: "2x de 4.500,00 Kz",
+                descricao: "900x400mm, Superfície lisa, Base antiderrapante, RGB",
+                imagem: "https://tse1.mm.bing.net/th/id/OIP.n5Z5E1-a2VR6NVJNhhnW5gHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                badge: null
+            },
+            {
+                id: 14,
+                nome: "Suporte para Notebook",
+                preco: 7999.00,
+               
+                parcela: "2x de 4.000,00 Kz",
+                descricao: "Alumínio, 6 níveis de altura, Portátil",
+                imagem: "https://th.bing.com/th/id/R.91d7186b80e540f584bf51d155bb7896?rik=9m8xEB0OqEpgYQ&riu=http%3a%2f%2f999only.com.pk%2fcdn%2fshop%2ffiles%2flaptop-adjustable-stand-1_1024x1024.jpg%3fv%3d1709034908&ehk=GtaRgmroAL3EPVy%2fehB1lIz6T2vIajYsrkasRLuCFmg%3d&risl=&pid=ImgRaw&r=0",
+                badge: null
+            },
+            {
+                id: 17,
+                nome: "Webcam Full HD",
+                preco: 18500.00,
+                
+                parcela: "2x de 9.250,00 Kz",
+                descricao: "1080p, Microfone embutido, Fixação para monitor",
+                imagem: "https://i.zst.com.br/thumbs/12/8/37/2012502956.jpg",
+                badge: "🎥 Para Aulas"
+            },
+
+            {
+    id: 31,
+    nome: "Kit Gamer 4 em 1",
+    preco: 39999.00,
+    parcela: "3x de 13.333,00 Kz",
+    descricao: "Teclado + Mouse + Headset + Mousepad RGB, Combo completo",
+    imagem: "https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?w=300&h=200&fit=crop",
+    badge: "🎯 Combo"
+},
+{
+    id: 32,
+    nome: "Hub USB-C 7 em 1",
+    preco: 12999.00,
+    parcela: "2x de 6.500,00 Kz",
+    descricao: "HDMI 4K, 3x USB 3.0, Leitor SD/TF, PD 100W",
+    imagem: "https://images.unsplash.com/photo-1625723044792-44de16ccb4e9?w=300&h=200&fit=crop",
+    badge: "🔌 Hub"
+},
+{
+    id: 33,
+    nome: "Controle Xbox Series",
+    preco: 34999.00,
+    parcela: "3x de 11.666,33 Kz",
+    descricao: "Sem fio, Bluetooth, Xbox/PC/Android, Textura antiderrapante",
+    imagem: "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=300&h=200&fit=crop",
+    badge: "🎮 Xbox"
+},
+{
+    id: 34,
+    nome: "Mochila para Notebook 17\"",
+    preco: 19999.00,
+    parcela: "3x de 6.666,33 Kz",
+    descricao: "Impermeável, USB carregamento, Anti-furto, Almofadada",
+    imagem: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=300&h=200&fit=crop",
+    badge: "🎒 Proteção"
+},
+{
+    id: 35,
+    nome: "Caixa de Som Bluetooth",
+    preco: 15999.00,
+    parcela: "2x de 8.000,00 Kz",
+    descricao: "20W, À prova d'água IPX7, Bateria 12h, RGB",
+    imagem: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=200&fit=crop",
+    badge: "🔊 20W"
+}
+        ];
+
+        function renderizarProdutos() {
+            const grid = document.getElementById('produtosGrid');
+            grid.innerHTML = produtos.map(produto => `
+                <div class="produto-card">
+                    <div class="produto-img">
+                        <img src="${produto.imagem}" alt="${produto.nome}" loading="lazy">
+                        ${produto.badge ? `<span class="produto-badge">${produto.badge}</span>` : ''}
+                    </div>
+                    <div class="produto-info">
+                        <h3 class="produto-titulo">${produto.nome}</h3>
+                        <p class="produto-desc">${produto.descricao}</p>
+                        <div class="produto-preco">${produto.preco.toLocaleString('pt-AO')} Kz</div>
+                        ${produto.precoAntigo ? `<div class="preco-antigo">De: ${produto.precoAntigo.toLocaleString('pt-AO')} Kz</div>` : ''}
+                        <div class="parcelamento">${produto.parcela}</div>
+                        <div class="garantia"><i class="fas fa-shield-alt"></i> Garantia de 6 meses</div>
+                        <button class="btn-comprar" onclick="adicionarAoCarrinho(${produto.id}, '${produto.nome}', ${produto.preco}, '${produto.imagem}')">
+                            <i class="fas fa-cart-plus"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderizarProdutos);
+    </script>
+</body>
+</html>

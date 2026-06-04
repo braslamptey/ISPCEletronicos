@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISPC-Eletrónicos | Loja de Tecnologia para Estudantes</title>
+    <meta name="description" content="Loja de tecnologia com foco nos estudantes do ISPCAÁLA. PCs Gamer, Notebooks, Monitores e Periféricos.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Banner ISPCAÁLA -->
+    <div class="top-banner">
+        <div class="container">
+            <p>🎓 ESTUDANTE ISPCAÁLA TEM 10% OFF • ENTREGA EM TODO PAÍS • PARCELE EM 3X • GARANTIA 6 MESES 🎓</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-row">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-microchip"></i>
+                    <span>ISPC<span class="logo-highlight">Eletrónicos</span></span>
+                </a>
+                
+                <!-- 🔍 BARRA DE PESQUISA -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Pesquisar produtos..." autocomplete="off">
+                        <button class="search-btn-clear" id="searchClear" onclick="limparPesquisa()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <button class="search-submit" onclick="realizarPesquisa()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="search-results-dropdown" id="searchDropdown"></div>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="user-btn" id="userBtn" onclick="window.location.href='login.html'">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBtnText">Entrar</span>
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Tecnologia de ponta para <span class="highlight">estudantes do ISPCAÁLA</span> e gamers de Angola</h1>
+                <p>Equipamentos de alta performance com desconto especial para a comunidade acadêmica. Suporte técnico especializado e entrega garantida.</p>
+                
+                <!-- REDES SOCIAIS INTEGRADAS -->
+                <div class="hero-social" style="margin-bottom: 25px; display: flex; flex-wrap: wrap; gap: 15px;">
+                    <a href="https://wa.me/244956352826?text=Olá!%20Vim%20pelo%20site%20ISPC-Eletrónicos,%20gostaria%20de%20mais%20informações." target="_blank" style="background: #25D366; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="https://www.facebook.com/share/1EGFjAoiYT/?mibextid=wwXIfr" target="_blank" style="background: #1877F2; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                    <a href="https://www.instagram.com/ispceletronicos/" target="_blank" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    <a href="mailto:eletronicoispc@gmail.com" style="background: #EA4335; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="pcs-gamer.html" class="btn-primary">🎮 PCs Gamer</a>
+                    <a href="notebooks.html" class="btn-secondary">💻 Notebooks</a>
+                    <a href="monitores.html" class="btn-secondary">🖥️ Monitores</a>
+                    <a href="perifericos.html" class="btn-secondary">⌨️ Periféricos</a>
+                </div>
+                <div class="hero-stats">
+                    <div><span>+100</span><br>Clientes</div>
+                    <div><span>3x</span><br>Sem Juros</div>
+                    <div><span>6 MESES</span><br>Garantia</div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.x6-OEvXNjulOLaRCs-gqCQHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="PC Gamer Angola">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorias Cards -->
+    <section class="categorias-section" id="categoriasSection">
+        <div class="container">
+            <h2>Nossas Categorias</h2>
+            <div class="categorias-grid">
+                <a href="pcs-gamer.html" class="categoria-card">
+                    <i class="fas fa-desktop"></i>
+                    <h3>PCs Gamer</h3>
+                    <p>Máquinas potentes para games e estudos</p>
+                </a>
+                <a href="notebooks.html" class="categoria-card">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Notebooks</h3>
+                    <p>Mobilidade e performance para o ISPCAÁLA</p>
+                </a>
+                <a href="monitores.html" class="categoria-card">
+                    <i class="fas fa-tv"></i>
+                    <h3>Monitores</h3>
+                    <p>Imagens nítidas para trabalho e jogos</p>
+                </a>
+                <a href="perifericos.html" class="categoria-card">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Periféricos</h3>
+                    <p>Teclados, mouses, headsets e acessórios</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 🔍 RESULTADOS DA PESQUISA (inicialmente oculto) -->
+    <section class="categorias-section" id="searchResultsSection" style="display: none;">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h2 id="searchResultsTitle">Resultados da Pesquisa</h2>
+                <button onclick="fecharResultadosPesquisa()" style="background: none; border: none; color: #FF4500; cursor: pointer; font-size: 14px;">
+                    <i class="fas fa-times"></i> Fechar resultados
+                </button>
+            </div>
+            <div class="produtos-grid" id="produtosGridSearch"></div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="diferenciais">
+        <div class="container">
+            <div class="diferenciais-grid">
+                <div class="diferencial-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Foco ISPCAÁLA</h3>
+                    <p>Desconto especial para estudantes e funcionários do ISPCAÁLA</p>
+                </div>
+                <div class="diferencial-card">
+                    <i class="fas fa-truck-fast"></i>
+                    <h3>Entrega Rápida</h3>
+                    <p>Entregamos no Huambo em até 24h e para toda Província</p>
+                </div>
+                <div class="diferencial-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Garantia 6 Meses</h3>
+                    <p>Todos os produtos com garantia e assistência técnica local</p>
+                </div>
+                <div class="diferencial-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Parcele em 3x</h3>
+                    <p>Parcele em até 3x sem juros no Multicaixa Express</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contato">
+        <div class="container">
+            <h2>Fale Conosco</h2>
+            <div class="contato-grid">
+                <div class="contato-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>Resposta rápida em até 30 minutos</p>
+                    <a href="https://wa.me/244956352826?text=Olá!%20Vim%20pelo%20site%20ISPC-Eletrónicos,%20gostaria%20de%20mais%20informações." class="contato-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> 956 352 826
+                    </a>
+                </div>
+                
+                <div class="contato-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Telefone</h3>
+                    <p>Atendimento de Segunda a Sexta, 9h às 18h</p>
+                    <a href="tel:+244956352826" class="contato-btn">
+                        <i class="fas fa-phone"></i> 956 352 826
+                    </a>
+                </div>
+                
+                <div class="contato-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>Respondemos em até 24h</p>
+                    <a href="mailto:eletronicoispc@gmail.com?subject=Contato%20-%20ISPC-Eletrónicos&body=Olá,%20gostaria%20de%20mais%20informações%20sobre%20os%20produtos." class="contato-btn" target="_blank">
+                        <i class="fas fa-envelope"></i> Enviar Email
+                    </a>
+                </div>
+                
+                <!-- CARD INSTAGRAM -->
+                <div class="contato-card">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram</h3>
+                    <p>Siga-nos para novidades e ofertas</p>
+                    <a href="https://www.instagram.com/ispceletronicos/" class="contato-btn" target="_blank" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
+                        <i class="fab fa-instagram"></i> @ispceletronicos
+                    </a>
+                </div>
+                
+                <!-- CARD FACEBOOK -->
+                <div class="contato-card">
+                    <i class="fab fa-facebook"></i>
+                    <h3>Facebook</h3>
+                    <p>Curta nossa página e acompanhe</p>
+                    <a href="https://www.facebook.com/share/1EGFjAoiYT/?mibextid=wwXIfr" class="contato-btn" target="_blank" style="background: #1877F2;">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pagamento -->
+    <section class="pagamento">
+        <div class="container">
+            <h2>Formas de Pagamento</h2>
+            <div class="pagamento-grid">
+                <div class="pagamento-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Multicaixa Express</h3>
+                    <p>Pague diretamente pelo seu celular</p>
+                </div>
+                <div class="pagamento-card">
+                    <i class="fas fa-university"></i>
+                    <h3>Transferência Bancária</h3>
+                    <p>Transferência para nossa conta</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3><i class="fas fa-microchip"></i> ISPC-Eletrónicos</h3>
+                    <p>Sua loja de tecnologia em Angola com foco nos estudantes do ISPCAÁLA.</p>
+                    <!-- CONTATOS ATUALIZADOS NO FOOTER -->
+                    <p style="margin-top: 15px; line-height: 1.8;">
+                        <i class="fas fa-envelope"></i> <a href="mailto:eletronicoispc@gmail.com" style="color: #FF4500;">eletronicoispc@gmail.com</a><br>
+                        <i class="fab fa-whatsapp"></i> <a href="https://wa.me/244956352826" style="color: #FF4500;">+244 956 352 826</a><br>
+                        <i class="fab fa-instagram"></i> <a href="https://www.instagram.com/ispceletronicos/" target="_blank" style="color: #FF4500;">@ispceletronicos</a><br>
+                        <i class="fab fa-facebook"></i> <a href="https://www.facebook.com/share/1EGFjAoiYT/?mibextid=wwXIfr" target="_blank" style="color: #FF4500;">Facebook</a>
+                    </p>
+                </div>
+                <div>
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="pcs-gamer.html">PCs Gamer</a></li>
+                        <li><a href="notebooks.html">Notebooks</a></li>
+                        <li><a href="monitores.html">Monitores</a></li>
+                        <li><a href="perifericos.html">Periféricos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Institucional</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Garantia</a></li>
+                        <li><a href="#">Termos e Condições</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Redes Sociais</h4>
+                    <!-- REDES SOCIAIS NO FOOTER -->
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <a href="https://wa.me/244956352826" target="_blank" style="color: #25D366; font-size: 24px;" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/1EGFjAoiYT/?mibextid=wwXIfr" target="_blank" style="color: #1877F2; font-size: 24px;" title="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/ispceletronicos/" target="_blank" style="color: #E4405F; font-size: 24px;" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="mailto:eletronicoispc@gmail.com" style="color: #EA4335; font-size: 24px;" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                    <h4 style="margin-top: 20px;">Formas de Pagamento</h4>
+                    <p><i class="fas fa-mobile-alt"></i> Multicaixa Express</p>
+                    <p><i class="fas fa-university"></i> Transferência Bancária</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ISPC-Eletrónicos - Todos os direitos reservados</p>
+                <p>📍 Huambo, Angola | 🎓 Parceiro ISPCAÁLA</p>
+                <!-- REDES SOCIAIS NO RODAPÉ INFERIOR -->
+                <p style="margin-top: 10px;">
+                    <a href="https://wa.me/244956352826" target="_blank" style="color: white; margin: 0 10px;"><i class="fab fa-whatsapp"></i> WhatsApp</a> |
+                    <a href="https://www.facebook.com/share/1EGFjAoiYT/?mibextid=wwXIfr" target="_blank" style="color: white; margin: 0 10px;"><i class="fab fa-facebook"></i> Facebook</a> |
+                    <a href="https://www.instagram.com/ispceletronicos/" target="_blank" style="color: white; margin: 0 10px;"><i class="fab fa-instagram"></i> Instagram</a> |
+                    <a href="mailto:eletronicoispc@gmail.com" style="color: white; margin: 0 10px;"><i class="fas fa-envelope"></i> Email</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float ATUALIZADO -->
+    <a href="https://wa.me/244956352826?text=Olá!%20Vim%20pelo%20site%20ISPC-Eletrónicos." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Carrinho Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Carrinho</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0,00 Kz</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn" onclick="finalizarCompra()">
+                <i class="fab fa-whatsapp"></i> Finalizar Compra
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Scripts -->
+    <script src="produtos.js"></script>
+    <script src="carrinho.js"></script>
+    <script src="pesquisa.js"></script>
+    <script>
+        // Atualizar nome do usuário no header
+        function atualizarHeaderUsuario() {
+            const usuario = JSON.parse(localStorage.getItem('angolaTechUser'));
+            const userBtnText = document.getElementById('userBtnText');
+            
+            if (usuario && userBtnText) {
+                userBtnText.textContent = usuario.nome.split(' ')[0];
+            }
+        }
+        
+        // Atualizar contador do carrinho
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('angolaTechCart')) || [];
+            const count = carrinho.reduce((total, item) => total + item.quantidade, 0);
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                cartCount.textContent = count;
+            }
+        }
+        
+        // Função para finalizar compra via WhatsApp
+        function finalizarCompra() {
+            const carrinho = JSON.parse(localStorage.getItem('angolaTechCart')) || [];
+            if (carrinho.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            
+            let mensagem = 'Olá! Vim pelo site ISPC-Eletrónicos e gostaria de comprar:%0A%0A';
+            let total = 0;
+            
+            carrinho.forEach(item => {
+                mensagem += `🛒 ${item.quantidade}x ${item.nome} - ${item.preco} Kz cada%0A`;
+                total += item.preco * item.quantidade;
+            });
+            
+            mensagem += `%0A💰 Total: ${total.toLocaleString('pt-AO')} Kz`;
+            mensagem += '%0A%0A📍 Aguardo instruções para pagamento e entrega.';
+            
+            window.open(`https://wa.me/244956352826?text=${mensagem}`, '_blank');
+        }
+        
+        // Função para testar email
+        function testarEmail() {
+            window.location.href = 'mailto:eletronicoispc@gmail.com?subject=Contato%20-%20ISPC-Eletrónicos&body=Olá,%20gostaria%20de%20mais%20informações%20sobre%20os%20produtos.';
+        }
+        
+        // Pesquisar no Hero
+        function pesquisarHero() {
+            const termo = document.getElementById('heroSearch').value.trim();
+            if (termo) {
+                document.getElementById('searchInput').value = termo;
+                realizarPesquisa();
+                document.getElementById('heroSearch').value = '';
+            }
+        }
+        
+        // Enter no campo hero
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarHeaderUsuario();
+            atualizarContadorCarrinho();
+            
+            const heroSearch = document.getElementById('heroSearch');
+            if (heroSearch) {
+                heroSearch.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') pesquisarHero();
+                });
+            }
+            
+            // Adicionar evento ao botão de checkout
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', finalizarCompra);
+            }
+            
+            // Corrigir links de email manualmente
+            document.querySelectorAll('a[href*="mailto:"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Verificar se o link está funcionando
+                    console.log('Email link clicado:', this.href);
+                });
+            });
+        });
+        
+        setInterval(atualizarContadorCarrinho, 2000);
+    </script>
+</body>
+</html>

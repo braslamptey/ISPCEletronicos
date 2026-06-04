@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta | Angola Tech Store</title>
+    <meta name="description" content="Acesse sua conta na Angola Tech Store. Faça login ou cadastre-se para comprar.">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- CSS Principal do Projeto -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Estilos específicos para a página de login */
+        .login-section {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: #f8f9fa;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .login-container h2 {
+            text-align: center;
+            color: #1a1a2e;
+            margin-bottom: 5px;
+            font-size: 26px;
+        }
+        
+        .login-container h2 i {
+            color: #FF4500;
+            margin-right: 8px;
+        }
+        
+        .login-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        /* Tabs - Cadastro / Login */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: #f0f0f0;
+            border-radius: 30px;
+            padding: 4px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #666;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .tab-btn.active {
+            background: #FF4500;
+            color: white;
+            box-shadow: 0 3px 10px rgba(255,69,0,0.3);
+        }
+        
+        .tab-btn:hover:not(.active) {
+            color: #FF4500;
+        }
+        
+        .form-panel {
+            display: none;
+        }
+        
+        .form-panel.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a1a2e;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #FF4500;
+            box-shadow: 0 0 0 3px rgba(255,69,0,0.1);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            background: #f0fff4;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #28a745;
+            cursor: pointer;
+        }
+        
+        .checkbox-group label {
+            font-size: 14px;
+            color: #155724;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .ispcaala-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #FF4500;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .btn-submit:hover {
+            background: #e63e00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,69,0,0.3);
+        }
+        
+        .btn-submit i {
+            margin-right: 5px;
+        }
+        
+        .btn-google {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            color: #333;
+            font-weight: 500;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .btn-google:hover {
+            border-color: #4285f4;
+            background: #f8fbff;
+            transform: translateY(-2px);
+        }
+        
+        .btn-google img {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            color: #999;
+            position: relative;
+            font-size: 14px;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 38%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+        
+        .mensagem {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .mensagem.sucesso {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .mensagem.erro {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .voltar-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .voltar-link a {
+            color: #FF4500;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        
+        .voltar-link a:hover {
+            color: #e63e00;
+            text-decoration: underline;
+        }
+        
+        .esqueci-senha {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 15px;
+        }
+        
+        .esqueci-senha a {
+            color: #FF4500;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        
+        .esqueci-senha a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Tela de usuário logado */
+        .user-info-box {
+            text-align: center;
+        }
+        
+        .user-info-box .avatar {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #FF4500, #ff6a00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 45px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255,69,0,0.3);
+        }
+        
+        .user-info-box h3 {
+            margin-bottom: 5px;
+            color: #1a1a2e;
+            font-size: 22px;
+        }
+        
+        .user-info-box .email-display {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .user-info-box .badge-ispcaala {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        .btn-sair {
+            width: 100%;
+            padding: 12px;
+            background: #dc3545;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 500;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .btn-sair:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .btn-ir-loja {
+            display: block;
+            text-align: center;
+            margin-bottom: 12px;
+            padding: 14px;
+            background: #1a1a2e;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+        
+        .btn-ir-loja:hover {
+            background: #FF4500;
+            transform: translateY(-2px);
+        }
+        
+        .btn-ir-loja i {
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 25px 20px;
+            }
+            
+            .login-container h2 {
+                font-size: 22px;
+            }
+            
+            .form-group input {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner Superior -->
+    <div class="top-banner">
+        <div class="container">
+            <p>🎓 ESTUDANTE ISPCAÁLA TEM 10% OFF • ENTREGA EM TODO PAÍS • PARCELE EM 3X • GARANTIA 6 MESES 🎓</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-row">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-microchip"></i>
+                   <span>ISPC<span class="logo-highlight">Eletrónicos</span></span>
+                </a>
+                
+                <div class="header-actions">
+                    <a href="index.html" class="user-btn">
+                        <i class="fas fa-home"></i>
+                        <span>Início</span>
+                    </a>
+                    <button class="user-btn" onclick="window.location.href='login.html'">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBtnText">Entrar</span>
+                    </button>
+                    <button class="cart-btn" onclick="window.location.href='index.html'">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <section class="login-section">
+        <!-- ============================================ -->
+        <!-- PAINEL NÃO LOGADO (Cadastro + Login)        -->
+        <!-- ============================================ -->
+        <div class="login-container" id="painelNaoLogado">
+            
+            <!-- Tabs: Cadastro | Login -->
+            <div class="tabs">
+                <button class="tab-btn active" id="tabCadastro" onclick="mostrarPainel('cadastro')">
+                    <i class="fas fa-user-plus"></i> Criar Conta
+                </button>
+                <button class="tab-btn" id="tabLogin" onclick="mostrarPainel('login')">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+            </div>
+            
+            <div class="mensagem" id="mensagem"></div>
+            
+            <!-- ======================================== -->
+            <!-- PAINEL DE CADASTRO (Nova conta)         -->
+            <!-- ======================================== -->
+            <div class="form-panel active" id="painelCadastro">
+                <h2>Criar Nova Conta</h2>
+                <p class="login-subtitle">Cadastre-se para comprar e ganhar descontos</p>
+                
+                <!-- Google -->
+                <button class="btn-google" onclick="loginComGoogle()">
+                    
+                    Cadastrar com Google
+                </button>
+                
+                <div class="divider">ou cadastre-se com email</div>
+                
+                <form id="formCadastro">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Nome completo</label>
+                        <input type="text" id="cadNome" placeholder="Digite seu nome completo" required autocomplete="name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="cadEmail" placeholder="seu@email.com" required autocomplete="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Senha</label>
+                        <input type="password" id="cadSenha" placeholder="Mínimo 6 caracteres" minlength="6" required autocomplete="new-password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Confirmar Senha</label>
+                        <input type="password" id="cadConfirmarSenha" placeholder="Repita a senha" minlength="6" required autocomplete="new-password">
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cadIspcaala">
+                        <label for="cadIspcaala">
+                            Sou estudante/funcionário do <strong>ISPCAÁLA</strong>
+                        </label>
+                        <span class="ispcaala-badge">10% OFF</span>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-user-check"></i> Criar Minha Conta
+                    </button>
+                </form>
+            </div>
+            
+            <!-- ======================================== -->
+            <!-- PAINEL DE LOGIN (Já tem conta)          -->
+            <!-- ======================================== -->
+            <div class="form-panel" id="painelLogin">
+                <h2>Entrar na Conta</h2>
+                <p class="login-subtitle">Acesse sua conta para continuar comprando</p>
+                
+                <!-- Google -->
+                <button class="btn-google" onclick="loginComGoogle()">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                    Entrar com Google
+                </button>
+                
+                <div class="divider">ou entre com email</div>
+                
+                <form id="formLogin">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="loginEmail" placeholder="seu@email.com" required autocomplete="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Senha</label>
+                        <input type="password" id="loginSenha" placeholder="Sua senha" required autocomplete="current-password">
+                    </div>
+                    
+                    <div class="esqueci-senha">
+                        <a href="#" onclick="recuperarSenha()">Esqueci minha senha</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-sign-in-alt"></i> Entrar na Minha Conta
+                    </button>
+                </form>
+            </div>
+            
+            <div class="voltar-link">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Voltar para loja</a>
+            </div>
+        </div>
+        
+        <!-- ============================================ -->
+        <!-- PAINEL LOGADO (Conta ativa)                  -->
+        <!-- ============================================ -->
+        <div class="login-container" id="painelLogado" style="display: none;">
+            <div class="user-info-box">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 id="displayNome"></h3>
+                <p class="email-display" id="displayEmail"></p>
+                <div id="displayIspcaala" style="display: none;">
+                    <span class="badge-ispcaala">
+                        <i class="fas fa-graduation-cap"></i> Estudante ISPCAÁLA - 10% OFF
+                    </span>
+                </div>
+                <a href="index.html" class="btn-ir-loja">
+                    <i class="fas fa-shopping-cart"></i> Continuar Comprando
+                </a>
+                <button class="btn-sair" onclick="fazerLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair da Conta
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3><i class="fas fa-microchip"></i> AngolaTechStore</h3>
+                    <p>Sua loja de tecnologia em Angola com foco nos estudantes do ISPCAÁLA.</p>
+                </div>
+                <div>
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="pcs-gamer.html">PCs Gamer</a></li>
+                        <li><a href="notebooks.html">Notebooks</a></li>
+                        <li><a href="monitores.html">Monitores</a></li>
+                        <li><a href="perifericos.html">Periféricos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Institucional</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Garantia</a></li>
+                        <li><a href="#">Termos e Condições</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Formas de Pagamento</h4>
+                    <p>Multicaixa Express</p>
+                    <p>Transferência Bancária</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Angola Tech Store - Todos os direitos reservados</p>
+                <p>📍 Luanda, Angola | 🎓 Parceiro ISPCAÁLA</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/244928533396" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // ============================================
+        // ALTERNAR ENTRE PAINÉIS (Cadastro / Login)
+        // ============================================
+        function mostrarPainel(tipo) {
+            const tabCadastro = document.getElementById('tabCadastro');
+            const tabLogin = document.getElementById('tabLogin');
+            const painelCadastro = document.getElementById('painelCadastro');
+            const painelLogin = document.getElementById('painelLogin');
+            
+            if (tipo === 'cadastro') {
+                tabCadastro.classList.add('active');
+                tabLogin.classList.remove('active');
+                painelCadastro.classList.add('active');
+                painelLogin.classList.remove('active');
+            } else {
+                tabLogin.classList.add('active');
+                tabCadastro.classList.remove('active');
+                painelLogin.classList.add('active');
+                painelCadastro.classList.remove('active');
+            }
+            
+            // Limpar mensagens
+            document.getElementById('mensagem').className = 'mensagem';
+        }
+        
+        // ============================================
+        // VERIFICA SE USUÁRIO JÁ ESTÁ LOGADO
+        // ============================================
+        function verificarLogin() {
+            const usuario = JSON.parse(localStorage.getItem('angolaTechUser'));
+            const userBtnText = document.getElementById('userBtnText');
+            
+            if (usuario) {
+                // Usuário logado
+                document.getElementById('painelNaoLogado').style.display = 'none';
+                document.getElementById('painelLogado').style.display = 'block';
+                document.getElementById('displayNome').textContent = usuario.nome;
+                document.getElementById('displayEmail').textContent = usuario.email;
+                
+                if (usuario.ispcaala) {
+                    document.getElementById('displayIspcaala').style.display = 'block';
+                }
+                
+                if (userBtnText) {
+                    userBtnText.textContent = usuario.nome.split(' ')[0];
+                }
+            } else {
+                // Usuário não logado
+                document.getElementById('painelNaoLogado').style.display = 'block';
+                document.getElementById('painelLogado').style.display = 'none';
+                
+                if (userBtnText) {
+                    userBtnText.textContent = 'Entrar';
+                }
+            }
+        }
+        
+        // ============================================
+        // CADASTRAR NOVO USUÁRIO
+        // ============================================
+        document.getElementById('formCadastro').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('cadNome').value.trim();
+            const email = document.getElementById('cadEmail').value.trim().toLowerCase();
+            const senha = document.getElementById('cadSenha').value;
+            const confirmarSenha = document.getElementById('cadConfirmarSenha').value;
+            const ispcaala = document.getElementById('cadIspcaala').checked;
+            
+            // Validações
+            if (!nome || !email || !senha || !confirmarSenha) {
+                mostrarMensagem('⚠️ Preencha todos os campos!', 'erro');
+                return;
+            }
+            
+            if (nome.length < 3) {
+                mostrarMensagem('⚠️ O nome deve ter pelo menos 3 caracteres!', 'erro');
+                return;
+            }
+            
+            if (senha !== confirmarSenha) {
+                mostrarMensagem('❌ As senhas não são iguais!', 'erro');
+                return;
+            }
+            
+            if (senha.length < 6) {
+                mostrarMensagem('⚠️ A senha deve ter pelo menos 6 caracteres!', 'erro');
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                mostrarMensagem('⚠️ Digite um email válido!', 'erro');
+                return;
+            }
+            
+            // Verificar se email já existe
+            const usuarios = JSON.parse(localStorage.getItem('angolaTechUsuarios')) || [];
+            const emailExiste = usuarios.find(u => u.email === email);
+            
+            if (emailExiste) {
+                mostrarMensagem('❌ Este email já está cadastrado! Faça login.', 'erro');
+                // Mudar para painel de login
+                setTimeout(() => mostrarPainel('login'), 1500);
+                return;
+            }
+            
+            // Criar usuário
+            const usuario = {
+                nome: nome,
+                email: email,
+                senha: senha,
+                ispcaala: ispcaala,
+                dataCadastro: new Date().toISOString()
+            };
+            
+            // Salvar na lista de usuários
+            usuarios.push(usuario);
+            localStorage.setItem('angolaTechUsuarios', JSON.stringify(usuarios));
+            
+            // Salvar sessão atual
+            localStorage.setItem('angolaTechUser', JSON.stringify(usuario));
+            localStorage.setItem('angolaTechLoggedIn', 'true');
+            localStorage.setItem('angolaTechName', nome.split(' ')[0]);
+            
+            mostrarMensagem('✅ Conta criada com sucesso! Bem-vindo(a) ' + nome.split(' ')[0] + '!', 'sucesso');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+        
+        // ============================================
+        // FAZER LOGIN (Usuário existente)
+        // ============================================
+        document.getElementById('formLogin').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const senha = document.getElementById('loginSenha').value;
+            
+            if (!email || !senha) {
+                mostrarMensagem('⚠️ Preencha email e senha!', 'erro');
+                return;
+            }
+            
+            // Buscar usuário
+            const usuarios = JSON.parse(localStorage.getItem('angolaTechUsuarios')) || [];
+            const usuario = usuarios.find(u => u.email === email);
+            
+            if (!usuario) {
+                mostrarMensagem('❌ Email não encontrado! Crie uma conta primeiro.', 'erro');
+                setTimeout(() => mostrarPainel('cadastro'), 1500);
+                return;
+            }
+            
+            if (usuario.senha !== senha) {
+                mostrarMensagem('❌ Senha incorreta! Tente novamente.', 'erro');
+                return;
+            }
+            
+            // Login bem sucedido!
+            localStorage.setItem('angolaTechUser', JSON.stringify(usuario));
+            localStorage.setItem('angolaTechLoggedIn', 'true');
+            localStorage.setItem('angolaTechName', usuario.nome.split(' ')[0]);
+            
+            mostrarMensagem('✅ Login realizado! Bem-vindo(a) de volta, ' + usuario.nome.split(' ')[0] + '!', 'sucesso');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+        
+        // ============================================
+        // FAZER LOGOUT
+        // ============================================
+        function fazerLogout() {
+            if (confirm('Tem certeza que deseja sair da sua conta?')) {
+                localStorage.removeItem('angolaTechUser');
+                localStorage.removeItem('angolaTechLoggedIn');
+                localStorage.removeItem('angolaTechName');
+                window.location.reload();
+            }
+        }
+        
+        // ============================================
+        // RECUPERAR SENHA
+        // ============================================
+        function recuperarSenha() {
+            const email = document.getElementById('loginEmail').value.trim();
+            
+            if (!email) {
+                alert('Digite seu email no campo acima para recuperar a senha.');
+                document.getElementById('loginEmail').focus();
+                return;
+            }
+            
+            const usuarios = JSON.parse(localStorage.getItem('angolaTechUsuarios')) || [];
+            const usuario = usuarios.find(u => u.email === email);
+            
+            if (usuario) {
+                alert('🔑 Recuperação de Senha\n\n' +
+                      'Email: ' + email + '\n' +
+                      'Senha: ' + usuario.senha + '\n\n' +
+                      'Guarde sua senha em um local seguro!');
+            } else {
+                alert('❌ Email não encontrado. Verifique se digitou corretamente ou crie uma nova conta.');
+            }
+        }
+        
+        // ============================================
+        // LOGIN COM GOOGLE (Placeholder)
+        // ============================================
+        function loginComGoogle() {
+            if (confirm('🔐 Login com Google\n\n' +
+                        'Esta funcionalidade requer configuração do Firebase.\n\n' +
+                        'Deseja fazer login/cadastro com email?\n\n' +
+                        'Clique em OK para continuar.')) {
+                mostrarPainel('cadastro');
+            }
+        }
+        
+        // ============================================
+        // MOSTRAR MENSAGEM
+        // ============================================
+        function mostrarMensagem(texto, tipo) {
+            const mensagem = document.getElementById('mensagem');
+            mensagem.textContent = texto;
+            mensagem.className = 'mensagem ' + tipo;
+            
+            setTimeout(() => {
+                mensagem.className = 'mensagem';
+                mensagem.textContent = '';
+            }, 4000);
+        }
+        
+        // ============================================
+        // ATUALIZAR CONTADOR CARRINHO
+        // ============================================
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('angolaTechCart')) || [];
+            const count = carrinho.reduce((total, item) => total + item.quantidade, 0);
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = count;
+            }
+        }
+        
+        // ============================================
+        // INICIAR
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            verificarLogin();
+            atualizarContadorCarrinho();
+        });
+    </script>
+</body>
+</html>

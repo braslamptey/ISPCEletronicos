@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitores | Angola Tech Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-banner">
+        <div class="container">
+            <p>🎓 ESTUDANTE ISPCAÁLA TEM 10% OFF • PARCELE EM 3X • GARANTIA 6 MESES</p>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-row">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-microchip"></i>
+                   <span>ISPC<span class="logo-highlight">Eletrónicos</span></span>
+                </a>
+                <div class="header-actions">
+                    <a href="index.html" class="user-btn"><i class="fas fa-home"></i> <span>Início</span></a>
+                    <button class="user-btn" onclick="window.location.href='login.html'">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Entrar</span>
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="produtos-header">
+        <h1>🖥️ Monitores</h1>
+        <p>Imagens nítidas para trabalho, estudo e games</p>
+    </div>
+
+    <div class="container">
+        <div class="produtos-grid" id="produtosGrid"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Angola Tech Store | 🎓 Parceiro ISPCAÁLA</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Carrinho</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0,00 Kz</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn">
+                <i class="fab fa-whatsapp"></i> Finalizar Compra
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <a href="https://wa.me/244928533396" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="carrinho.js"></script>
+    <script>
+        const produtos = [
+            {
+                id: 7,
+                nome: "Monitor Gamer 144Hz",
+                preco: 129999.00,
+                
+                parcela: "3x de 43.333,00 Kz",
+                descricao: "24 pol, Full HD, 1ms, FreeSync, HDMI/DisplayPort",
+                imagem: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300&h=200&fit=crop",
+                badge: "🎯 144Hz"
+            },
+            {
+                id: 8,
+                nome: "Monitor LG UltraWide",
+                preco: 189999.00,
+                
+                parcela: "3x de 63.333,00 Kz",
+                descricao: "29 pol, Ultrawide, IPS, USB-C, Ideal para produtividade",
+                imagem: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=300&h=200&fit=crop",
+                badge: "Ultrawide"
+            },
+            {
+    id: 15,
+    nome: "Monitor Dell 27 4K",
+    preco: 259999.00,
+    parcela: "3x de 86.666,33 Kz",
+    descricao: "27 pol, 4K UHD, IPS, USB-C, HDR, Ajuste de altura",
+    imagem: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300&h=200&fit=crop",
+    badge: "✨ 4K"
+},
+{
+    id: 16,
+    nome: "Monitor Curvo Samsung",
+    preco: 199999.00,
+    parcela: "3x de 66.666,33 Kz",
+    descricao: "27 pol, Curvo 1800R, Full HD, 75Hz, Modo Eye Saver",
+    imagem: "https://images.unsplash.com/photo-1616763355548-1b606f439f86?w=300&h=200&fit=crop",
+    badge: "🌀 Curvo"
+},
+{
+    id: 18,
+    nome: "Monitor Portátil 15.6\"",
+    preco: 89999.00,
+    parcela: "3x de 30.000,00 Kz",
+    descricao: "USB-C, Full HD, IPS, Ultra-slim, Ideal para notebook",
+    imagem: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300&h=200&fit=crop",
+    badge: "📱 Portátil"
+},
+{
+    id: 19,
+    nome: "Monitor AOC 32\"",
+    preco: 159999.00,
+    parcela: "3x de 53.333,00 Kz",
+    descricao: "32 pol, Full HD, 75Hz, FreeSync, Alto-falantes integrados",
+    imagem: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=300&h=200&fit=crop",
+    badge: "📺 32\""
+},
+{
+    id: 20,
+    nome: "Monitor Asus ProArt",
+    preco: 329999.00,
+    parcela: "3x de 110.000,00 Kz",
+    descricao: "27 pol, 2K QHD, IPS, 100% sRGB, Calibrado de fábrica",
+    imagem: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300&h=200&fit=crop",
+    badge: "🎨 Designer"
+}
+        ];
+
+        function renderizarProdutos() {
+            const grid = document.getElementById('produtosGrid');
+            grid.innerHTML = produtos.map(produto => `
+                <div class="produto-card">
+                    <div class="produto-img">
+                        <img src="${produto.imagem}" alt="${produto.nome}" loading="lazy">
+                        ${produto.badge ? `<span class="produto-badge">${produto.badge}</span>` : ''}
+                    </div>
+                    <div class="produto-info">
+                        <h3 class="produto-titulo">${produto.nome}</h3>
+                        <p class="produto-desc">${produto.descricao}</p>
+                        <div class="produto-preco">${produto.preco.toLocaleString('pt-AO')} Kz</div>
+                        ${produto.precoAntigo ? `<div class="preco-antigo">De: ${produto.precoAntigo.toLocaleString('pt-AO')} Kz</div>` : ''}
+                        <div class="parcelamento">${produto.parcela}</div>
+                        <div class="garantia"><i class="fas fa-shield-alt"></i> Garantia de 6 meses</div>
+                        <button class="btn-comprar" onclick="adicionarAoCarrinho(${produto.id}, '${produto.nome}', ${produto.preco}, '${produto.imagem}')">
+                            <i class="fas fa-cart-plus"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderizarProdutos);
+    </script>
+</body>
+</html>
