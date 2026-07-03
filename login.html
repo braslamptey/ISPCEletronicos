@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Conta | Angola Tech Store</title>
-    <meta name="description" content="Acesse sua conta na Angola Tech Store. Faça login ou cadastre-se para comprar.">
+    <title>Minha Conta | ISPC-Eletrónicos</title>
+    <meta name="description" content="Acesse sua conta na ISPC-Eletrónicos. Faça login ou cadastre-se para comprar.">
     
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- CSS Principal do Projeto -->
     <link rel="stylesheet" href="style.css">
     
@@ -50,7 +50,6 @@
             font-size: 14px;
         }
         
-        /* Tabs - Cadastro / Login */
         .tabs {
             display: flex;
             gap: 10px;
@@ -302,7 +301,6 @@
             text-decoration: underline;
         }
         
-        /* Tela de usuário logado */
         .user-info-box {
             text-align: center;
         }
@@ -405,7 +403,7 @@
     <!-- Banner Superior -->
     <div class="top-banner">
         <div class="container">
-            <p>🎓 ESTUDANTE ISPCAÁLA TEM 10% OFF • ENTREGA EM TODO PAÍS • PARCELE EM 3X • GARANTIA 6 MESES 🎓</p>
+            <p>🎓 ESTUDANTE ISPCAÁLA TEM 10% OFF • ENTREGA EM TODO PAÍS • PARCELE EM 3X • GARANTIA 6 MESES</p>
         </div>
     </div>
 
@@ -414,21 +412,21 @@
         <div class="container">
             <div class="header-row">
                 <a href="index.html" class="logo">
-                    <i class="fas fa-microchip"></i>
-                   <span>ISPC<span class="logo-highlight">Eletrónicos</span></span>
+                    <i class="bi bi-cpu"></i>
+                    <span>ISPC<span class="logo-highlight">Eletrónicos</span></span>
                 </a>
                 
                 <div class="header-actions">
                     <a href="index.html" class="user-btn">
-                        <i class="fas fa-home"></i>
+                        <i class="bi bi-house"></i>
                         <span>Início</span>
                     </a>
-                    <button class="user-btn" onclick="window.location.href='login.html'">
-                        <i class="fas fa-user-circle"></i>
+                    <button class="user-btn" id="userBtn" onclick="window.location.href='login.html'">
+                        <i class="bi bi-person-circle"></i>
                         <span id="userBtnText">Entrar</span>
                     </button>
                     <button class="cart-btn" onclick="window.location.href='index.html'">
-                        <i class="fas fa-shopping-cart"></i>
+                        <i class="bi bi-cart"></i>
                         <span class="cart-count">0</span>
                     </button>
                 </div>
@@ -438,56 +436,51 @@
 
     <!-- Conteúdo Principal -->
     <section class="login-section">
-        <!-- ============================================ -->
-        <!-- PAINEL NÃO LOGADO (Cadastro + Login)        -->
-        <!-- ============================================ -->
+        <!-- PAINEL NÃO LOGADO (Cadastro + Login) -->
         <div class="login-container" id="painelNaoLogado">
             
             <!-- Tabs: Cadastro | Login -->
             <div class="tabs">
                 <button class="tab-btn active" id="tabCadastro" onclick="mostrarPainel('cadastro')">
-                    <i class="fas fa-user-plus"></i> Criar Conta
+                    <i class="bi bi-person-plus"></i> Criar Conta
                 </button>
                 <button class="tab-btn" id="tabLogin" onclick="mostrarPainel('login')">
-                    <i class="fas fa-sign-in-alt"></i> Entrar
+                    <i class="bi bi-box-arrow-in-right"></i> Entrar
                 </button>
             </div>
             
             <div class="mensagem" id="mensagem"></div>
             
-            <!-- ======================================== -->
-            <!-- PAINEL DE CADASTRO (Nova conta)         -->
-            <!-- ======================================== -->
+            <!-- PAINEL DE CADASTRO (Nova conta) -->
             <div class="form-panel active" id="painelCadastro">
                 <h2>Criar Nova Conta</h2>
                 <p class="login-subtitle">Cadastre-se para comprar e ganhar descontos</p>
                 
                 <!-- Google -->
                 <button class="btn-google" onclick="loginComGoogle()">
-                    
-                    Cadastrar com Google
+                    <i class="bi bi-google"></i> Cadastrar com Google
                 </button>
                 
                 <div class="divider">ou cadastre-se com email</div>
                 
                 <form id="formCadastro">
                     <div class="form-group">
-                        <label><i class="fas fa-user"></i> Nome completo</label>
+                        <label><i class="bi bi-person"></i> Nome completo</label>
                         <input type="text" id="cadNome" placeholder="Digite seu nome completo" required autocomplete="name">
                     </div>
                     
                     <div class="form-group">
-                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <label><i class="bi bi-envelope"></i> Email</label>
                         <input type="email" id="cadEmail" placeholder="seu@email.com" required autocomplete="email">
                     </div>
                     
                     <div class="form-group">
-                        <label><i class="fas fa-lock"></i> Senha</label>
+                        <label><i class="bi bi-lock"></i> Senha</label>
                         <input type="password" id="cadSenha" placeholder="Mínimo 6 caracteres" minlength="6" required autocomplete="new-password">
                     </div>
                     
                     <div class="form-group">
-                        <label><i class="fas fa-lock"></i> Confirmar Senha</label>
+                        <label><i class="bi bi-lock"></i> Confirmar Senha</label>
                         <input type="password" id="cadConfirmarSenha" placeholder="Repita a senha" minlength="6" required autocomplete="new-password">
                     </div>
                     
@@ -500,34 +493,31 @@
                     </div>
                     
                     <button type="submit" class="btn-submit">
-                        <i class="fas fa-user-check"></i> Criar Minha Conta
+                        <i class="bi bi-person-check"></i> Criar Minha Conta
                     </button>
                 </form>
             </div>
             
-            <!-- ======================================== -->
-            <!-- PAINEL DE LOGIN (Já tem conta)          -->
-            <!-- ======================================== -->
+            <!-- PAINEL DE LOGIN (Já tem conta) -->
             <div class="form-panel" id="painelLogin">
                 <h2>Entrar na Conta</h2>
                 <p class="login-subtitle">Acesse sua conta para continuar comprando</p>
                 
                 <!-- Google -->
                 <button class="btn-google" onclick="loginComGoogle()">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
-                    Entrar com Google
+                    <i class="bi bi-google"></i> Entrar com Google
                 </button>
                 
                 <div class="divider">ou entre com email</div>
                 
                 <form id="formLogin">
                     <div class="form-group">
-                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <label><i class="bi bi-envelope"></i> Email</label>
                         <input type="email" id="loginEmail" placeholder="seu@email.com" required autocomplete="email">
                     </div>
                     
                     <div class="form-group">
-                        <label><i class="fas fa-lock"></i> Senha</label>
+                        <label><i class="bi bi-lock"></i> Senha</label>
                         <input type="password" id="loginSenha" placeholder="Sua senha" required autocomplete="current-password">
                     </div>
                     
@@ -536,36 +526,34 @@
                     </div>
                     
                     <button type="submit" class="btn-submit">
-                        <i class="fas fa-sign-in-alt"></i> Entrar na Minha Conta
+                        <i class="bi bi-box-arrow-in-right"></i> Entrar na Minha Conta
                     </button>
                 </form>
             </div>
             
             <div class="voltar-link">
-                <a href="index.html"><i class="fas fa-arrow-left"></i> Voltar para loja</a>
+                <a href="index.html"><i class="bi bi-arrow-left"></i> Voltar para loja</a>
             </div>
         </div>
         
-        <!-- ============================================ -->
-        <!-- PAINEL LOGADO (Conta ativa)                  -->
-        <!-- ============================================ -->
+        <!-- PAINEL LOGADO (Conta ativa) -->
         <div class="login-container" id="painelLogado" style="display: none;">
             <div class="user-info-box">
                 <div class="avatar">
-                    <i class="fas fa-user"></i>
+                    <i class="bi bi-person"></i>
                 </div>
                 <h3 id="displayNome"></h3>
                 <p class="email-display" id="displayEmail"></p>
                 <div id="displayIspcaala" style="display: none;">
                     <span class="badge-ispcaala">
-                        <i class="fas fa-graduation-cap"></i> Estudante ISPCAÁLA - 10% OFF
+                        <i class="bi bi-mortarboard"></i> Estudante ISPCAÁLA - 10% OFF
                     </span>
                 </div>
                 <a href="index.html" class="btn-ir-loja">
-                    <i class="fas fa-shopping-cart"></i> Continuar Comprando
+                    <i class="bi bi-cart"></i> Continuar Comprando
                 </a>
                 <button class="btn-sair" onclick="fazerLogout()">
-                    <i class="fas fa-sign-out-alt"></i> Sair da Conta
+                    <i class="bi bi-box-arrow-right"></i> Sair da Conta
                 </button>
             </div>
         </div>
@@ -576,7 +564,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div>
-                    <h3><i class="fas fa-microchip"></i> AngolaTechStore</h3>
+                    <h3><i class="bi bi-cpu"></i> ISPC-Eletrónicos</h3>
                     <p>Sua loja de tecnologia em Angola com foco nos estudantes do ISPCAÁLA.</p>
                 </div>
                 <div>
@@ -598,23 +586,52 @@
                 </div>
                 <div>
                     <h4>Formas de Pagamento</h4>
-                    <p>Multicaixa Express</p>
-                    <p>Transferência Bancária</p>
+                    <p><i class="bi bi-phone"></i> Multicaixa Express</p>
+                    <p><i class="bi bi-bank"></i> Transferência Bancária</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Angola Tech Store - Todos os direitos reservados</p>
-                <p>📍 Luanda, Angola | 🎓 Parceiro ISPCAÁLA</p>
+                <p>&copy; 2024 ISPC-Eletrónicos - Todos os direitos reservados</p>
+                <p> Huambo, Angola |  Parceiro ISPCAÁLA</p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Float -->
-    <a href="https://wa.me/244928533396" class="whatsapp-float" target="_blank">
-        <i class="fab fa-whatsapp"></i>
+    <a href="https://wa.me/244956352826" class="whatsapp-float" target="_blank">
+        <i class="bi bi-whatsapp"></i>
     </a>
 
     <script>
+        // ============================================
+        // FUNÇÃO PARA ATUALIZAR O NOME DO USUÁRIO NO HEADER
+        // ============================================
+        function atualizarNomeUsuarioHeader() {
+    const usuario = JSON.parse(localStorage.getItem('angolaTechUser'));
+    const userBtnText = document.getElementById('userBtnText');
+    const userBtn = document.getElementById('userBtn');
+    
+    if (usuario && userBtnText) {
+        userBtnText.textContent = usuario.nome.split(' ')[0];
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="bi bi-person-check"></i> <span id="userBtnText">${usuario.nome.split(' ')[0]}</span>`;
+            userBtn.onclick = function() {
+                window.location.href = 'perfil.html';
+            };
+        }
+    } else {
+        if (userBtnText) {
+            userBtnText.textContent = 'Entrar';
+        }
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="bi bi-person-circle"></i> <span id="userBtnText">Entrar</span>`;
+            userBtn.onclick = function() {
+                window.location.href = 'login.html';
+            };
+        }
+    }
+}
+
         // ============================================
         // ALTERNAR ENTRE PAINÉIS (Cadastro / Login)
         // ============================================
@@ -636,7 +653,6 @@
                 painelCadastro.classList.remove('active');
             }
             
-            // Limpar mensagens
             document.getElementById('mensagem').className = 'mensagem';
         }
         
@@ -645,10 +661,8 @@
         // ============================================
         function verificarLogin() {
             const usuario = JSON.parse(localStorage.getItem('angolaTechUser'));
-            const userBtnText = document.getElementById('userBtnText');
             
             if (usuario) {
-                // Usuário logado
                 document.getElementById('painelNaoLogado').style.display = 'none';
                 document.getElementById('painelLogado').style.display = 'block';
                 document.getElementById('displayNome').textContent = usuario.nome;
@@ -657,19 +671,12 @@
                 if (usuario.ispcaala) {
                     document.getElementById('displayIspcaala').style.display = 'block';
                 }
-                
-                if (userBtnText) {
-                    userBtnText.textContent = usuario.nome.split(' ')[0];
-                }
             } else {
-                // Usuário não logado
                 document.getElementById('painelNaoLogado').style.display = 'block';
                 document.getElementById('painelLogado').style.display = 'none';
-                
-                if (userBtnText) {
-                    userBtnText.textContent = 'Entrar';
-                }
             }
+            
+            atualizarNomeUsuarioHeader();
         }
         
         // ============================================
@@ -684,44 +691,40 @@
             const confirmarSenha = document.getElementById('cadConfirmarSenha').value;
             const ispcaala = document.getElementById('cadIspcaala').checked;
             
-            // Validações
             if (!nome || !email || !senha || !confirmarSenha) {
-                mostrarMensagem('⚠️ Preencha todos os campos!', 'erro');
+                mostrarMensagem(' Preencha todos os campos!', 'erro');
                 return;
             }
             
             if (nome.length < 3) {
-                mostrarMensagem('⚠️ O nome deve ter pelo menos 3 caracteres!', 'erro');
+                mostrarMensagem(' O nome deve ter pelo menos 3 caracteres!', 'erro');
                 return;
             }
             
             if (senha !== confirmarSenha) {
-                mostrarMensagem('❌ As senhas não são iguais!', 'erro');
+                mostrarMensagem(' As senhas não são iguais!', 'erro');
                 return;
             }
             
             if (senha.length < 6) {
-                mostrarMensagem('⚠️ A senha deve ter pelo menos 6 caracteres!', 'erro');
+                mostrarMensagem(' A senha deve ter pelo menos 6 caracteres!', 'erro');
                 return;
             }
             
             if (!email.includes('@') || !email.includes('.')) {
-                mostrarMensagem('⚠️ Digite um email válido!', 'erro');
+                mostrarMensagem(' Digite um email válido!', 'erro');
                 return;
             }
             
-            // Verificar se email já existe
             const usuarios = JSON.parse(localStorage.getItem('angolaTechUsuarios')) || [];
             const emailExiste = usuarios.find(u => u.email === email);
             
             if (emailExiste) {
-                mostrarMensagem('❌ Este email já está cadastrado! Faça login.', 'erro');
-                // Mudar para painel de login
+                mostrarMensagem(' Este email já está cadastrado! Faça login.', 'erro');
                 setTimeout(() => mostrarPainel('login'), 1500);
                 return;
             }
             
-            // Criar usuário
             const usuario = {
                 nome: nome,
                 email: email,
@@ -730,16 +733,14 @@
                 dataCadastro: new Date().toISOString()
             };
             
-            // Salvar na lista de usuários
             usuarios.push(usuario);
             localStorage.setItem('angolaTechUsuarios', JSON.stringify(usuarios));
             
-            // Salvar sessão atual
             localStorage.setItem('angolaTechUser', JSON.stringify(usuario));
             localStorage.setItem('angolaTechLoggedIn', 'true');
             localStorage.setItem('angolaTechName', nome.split(' ')[0]);
             
-            mostrarMensagem('✅ Conta criada com sucesso! Bem-vindo(a) ' + nome.split(' ')[0] + '!', 'sucesso');
+            mostrarMensagem(' Conta criada com sucesso! Bem-vindo(a) ' + nome.split(' ')[0] + '!', 'sucesso');
             
             setTimeout(() => {
                 window.location.href = 'index.html';
@@ -756,31 +757,29 @@
             const senha = document.getElementById('loginSenha').value;
             
             if (!email || !senha) {
-                mostrarMensagem('⚠️ Preencha email e senha!', 'erro');
+                mostrarMensagem(' Preencha email e senha!', 'erro');
                 return;
             }
             
-            // Buscar usuário
             const usuarios = JSON.parse(localStorage.getItem('angolaTechUsuarios')) || [];
             const usuario = usuarios.find(u => u.email === email);
             
             if (!usuario) {
-                mostrarMensagem('❌ Email não encontrado! Crie uma conta primeiro.', 'erro');
+                mostrarMensagem(' Email não encontrado! Crie uma conta primeiro.', 'erro');
                 setTimeout(() => mostrarPainel('cadastro'), 1500);
                 return;
             }
             
             if (usuario.senha !== senha) {
-                mostrarMensagem('❌ Senha incorreta! Tente novamente.', 'erro');
+                mostrarMensagem(' Senha incorreta! Tente novamente.', 'erro');
                 return;
             }
             
-            // Login bem sucedido!
             localStorage.setItem('angolaTechUser', JSON.stringify(usuario));
             localStorage.setItem('angolaTechLoggedIn', 'true');
             localStorage.setItem('angolaTechName', usuario.nome.split(' ')[0]);
             
-            mostrarMensagem('✅ Login realizado! Bem-vindo(a) de volta, ' + usuario.nome.split(' ')[0] + '!', 'sucesso');
+            mostrarMensagem(' Login realizado! Bem-vindo(a) de volta, ' + usuario.nome.split(' ')[0] + '!', 'sucesso');
             
             setTimeout(() => {
                 window.location.href = 'index.html';
@@ -815,12 +814,12 @@
             const usuario = usuarios.find(u => u.email === email);
             
             if (usuario) {
-                alert('🔑 Recuperação de Senha\n\n' +
+                alert(' Recuperação de Senha\n\n' +
                       'Email: ' + email + '\n' +
                       'Senha: ' + usuario.senha + '\n\n' +
                       'Guarde sua senha em um local seguro!');
             } else {
-                alert('❌ Email não encontrado. Verifique se digitou corretamente ou crie uma nova conta.');
+                alert(' Email não encontrado. Verifique se digitou corretamente ou crie uma nova conta.');
             }
         }
         
@@ -828,7 +827,7 @@
         // LOGIN COM GOOGLE (Placeholder)
         // ============================================
         function loginComGoogle() {
-            if (confirm('🔐 Login com Google\n\n' +
+            if (confirm(' Login com Google\n\n' +
                         'Esta funcionalidade requer configuração do Firebase.\n\n' +
                         'Deseja fazer login/cadastro com email?\n\n' +
                         'Clique em OK para continuar.')) {
@@ -868,6 +867,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             verificarLogin();
             atualizarContadorCarrinho();
+            atualizarNomeUsuarioHeader();
         });
     </script>
 </body>

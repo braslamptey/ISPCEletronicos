@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil | ISPC-Eletrónicos</title>
+    <meta name="description" content="Gerencie sua conta na ISPC-Eletrónicos. Veja seus dados, edite informações e acompanhe seus pedidos.">
+    
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Estilos específicos para a página de perfil */
+        .perfil-section {
+            min-height: calc(100vh - 200px);
+            padding: 60px 20px;
+            background: #f8f9fa;
+        }
+        
+        .perfil-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .perfil-header {
+            background: linear-gradient(135deg, #1a1a2e, #FF4500);
+            padding: 40px 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .perfil-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            border: 3px solid white;
+            flex-shrink: 0;
+        }
+        
+        .perfil-header-info h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .perfil-header-info p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .perfil-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        
+        .perfil-body {
+            padding: 30px;
+        }
+        
+        .perfil-menu {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .perfil-menu-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .perfil-menu-btn:hover {
+            color: #FF4500;
+        }
+        
+        .perfil-menu-btn.active {
+            color: #FF4500;
+            border-bottom-color: #FF4500;
+        }
+        
+        .perfil-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .perfil-panel.active {
+            display: block;
+        }
+        
+        .perfil-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .info-item {
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .info-item label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .info-item .value {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1a1a2e;
+        }
+        
+        .info-item .value i {
+            color: #28a745;
+            margin-right: 5px;
+        }
+        
+        .perfil-form-group {
+            margin-bottom: 20px;
+        }
+        
+        .perfil-form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #1a1a2e;
+            font-size: 14px;
+        }
+        
+        .perfil-form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: 0.3s;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .perfil-form-group input:focus {
+            outline: none;
+            border-color: #FF4500;
+            box-shadow: 0 0 0 3px rgba(255,69,0,0.1);
+        }
+        
+        .perfil-form-group input:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+        
+        .btn-salvar {
+            padding: 12px 40px;
+            background: #FF4500;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .btn-salvar:hover {
+            background: #e63e00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,69,0,0.3);
+        }
+        
+        .btn-salvar:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-editar {
+            padding: 12px 40px;
+            background: #1a1a2e;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .btn-editar:hover {
+            background: #2a2a4a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            padding: 12px 40px;
+            background: #dc3545;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            padding: 12px 40px;
+            background: transparent;
+            border: 2px solid #FF4500;
+            border-radius: 30px;
+            color: #FF4500;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        
+        .btn-outline:hover {
+            background: #FF4500;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .perfil-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .pedido-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .pedido-card .pedido-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .pedido-card .pedido-info span {
+            font-size: 14px;
+        }
+        
+        .pedido-card .pedido-info strong {
+            color: #1a1a2e;
+        }
+        
+        .status-badge {
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-badge.entregue {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-badge.pendente {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-badge.processando {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-badge.cancelado {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .perfil-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            
+            .perfil-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .perfil-menu {
+                justify-content: center;
+            }
+            
+            .perfil-menu-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+            
+            .pedido-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .pedido-card .pedido-info {
+                justify-content: center;
+            }
+            
+            .perfil-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="container">
+            <p>🎓 ESTUDANTE ISPCAÁLA TEM 10% OFF • ENTREGA EM TODO PAÍS • PARCELE EM 3X • GARANTIA 6 MESES</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-row">
+                <a href="index.html" class="logo">
+                    <i class="bi bi-cpu"></i>
+                    <span>ISPC<span class="logo-highlight">Eletrónicos</span></span>
+                </a>
+                
+                <div class="header-actions">
+                    <a href="index.html" class="user-btn">
+                        <i class="bi bi-house"></i>
+                        <span>Início</span>
+                    </a>
+                    <button class="user-btn" id="userBtn" onclick="window.location.href='login.html'">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="userBtnText">Entrar</span>
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="bi bi-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <section class="perfil-section">
+        <div class="perfil-container">
+            <!-- Header do Perfil -->
+            <div class="perfil-header">
+                <div class="perfil-avatar" id="perfilAvatar">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div class="perfil-header-info">
+                    <h1 id="perfilNome">Carregando...</h1>
+                    <p id="perfilEmail">carregando@email.com</p>
+                    <div id="perfilBadgeContainer">
+                        <span class="perfil-badge" id="perfilBadge" style="display: none;">
+                            <i class="bi bi-mortarboard"></i> Estudante ISPCAÁLA - 10% OFF
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corpo do Perfil -->
+            <div class="perfil-body">
+                <!-- Menu de Abas -->
+                <div class="perfil-menu">
+                    <button class="perfil-menu-btn active" onclick="mostrarAba('dados')">
+                        <i class="bi bi-person"></i> Meus Dados
+                    </button>
+                    <button class="perfil-menu-btn" onclick="mostrarAba('pedidos')">
+                        <i class="bi bi-box"></i> Meus Pedidos
+                    </button>
+                    <button class="perfil-menu-btn" onclick="mostrarAba('configuracoes')">
+                        <i class="bi bi-gear"></i> Configurações
+                    </button>
+                </div>
+
+                <!-- ABA: MEUS DADOS -->
+                <div class="perfil-panel active" id="abaDados">
+                    <h3 style="margin-bottom: 20px;">Informações Pessoais</h3>
+                    
+                    <div class="perfil-info-grid">
+                        <div class="info-item">
+                            <label>Nome completo</label>
+                            <div class="value" id="displayNomeCompleto">-</div>
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            <div class="value" id="displayEmailPerfil">-</div>
+                        </div>
+                        <div class="info-item">
+                            <label>Status</label>
+                            <div class="value" id="displayStatus">
+                                <i class="bi bi-check-circle"></i> Conta ativa
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <label>Data de cadastro</label>
+                            <div class="value" id="displayDataCadastro">-</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <button class="btn-editar" onclick="habilitarEdicao()">
+                            <i class="bi bi-pencil"></i> Editar Dados
+                        </button>
+                    </div>
+
+                    <!-- Formulário de Edição (inicialmente oculto) -->
+                    <div id="formEdicao" style="display: none; margin-top: 25px; padding-top: 25px; border-top: 2px solid #f0f0f0;">
+                        <h4 style="margin-bottom: 15px;">Editar Informações</h4>
+                        <div class="perfil-form-group">
+                            <label for="editNome">Nome completo</label>
+                            <input type="text" id="editNome" placeholder="Seu nome completo">
+                        </div>
+                        <div class="perfil-form-group">
+                            <label for="editEmail">Email</label>
+                            <input type="email" id="editEmail" placeholder="seu@email.com" disabled>
+                            <small style="color: #999; font-size: 12px;">O email não pode ser alterado</small>
+                        </div>
+                        <div class="perfil-form-group">
+                            <label for="editSenha">Nova senha (opcional)</label>
+                            <input type="password" id="editSenha" placeholder="Deixe em branco para manter a atual">
+                        </div>
+                        <div class="perfil-form-group">
+                            <label for="editConfirmarSenha">Confirmar nova senha</label>
+                            <input type="password" id="editConfirmarSenha" placeholder="Repita a nova senha">
+                        </div>
+                        <div class="perfil-actions">
+                            <button class="btn-salvar" onclick="salvarEdicao()">
+                                <i class="bi bi-check-lg"></i> Salvar Alterações
+                            </button>
+                            <button class="btn-outline" onclick="cancelarEdicao()">
+                                <i class="bi bi-x-lg"></i> Cancelar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA: MEUS PEDIDOS -->
+                <div class="perfil-panel" id="abaPedidos">
+                    <h3 style="margin-bottom: 20px;">Histórico de Pedidos</h3>
+                    <div id="listaPedidos">
+                        <div class="empty-state">
+                            <i class="bi bi-box"></i>
+                            <h3>Nenhum pedido encontrado</h3>
+                            <p>Você ainda não realizou nenhuma compra. <a href="index.html" style="color: #FF4500;">Comece a comprar agora!</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA: CONFIGURAÇÕES -->
+                <div class="perfil-panel" id="abaConfiguracoes">
+                    <h3 style="margin-bottom: 20px;">Configurações da Conta</h3>
+                    
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="margin-bottom: 15px; color: #1a1a2e;">Preferências</h4>
+                        <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px; margin-bottom: 10px;">
+                            <input type="checkbox" id="notificacoes" checked>
+                            <label for="notificacoes" style="cursor: pointer;">Receber notificações de ofertas</label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                            <input type="checkbox" id="newsletter" checked>
+                            <label for="newsletter" style="cursor: pointer;">Receber newsletter semanal</label>
+                        </div>
+                    </div>
+                    
+                    <div style="border-top: 2px solid #f0f0f0; padding-top: 25px;">
+                        <h4 style="margin-bottom: 15px; color: #dc3545;">Área de Risco</h4>
+                        <div class="perfil-actions">
+                            <button class="btn-danger" onclick="confirmarExcluirConta()">
+                                <i class="bi bi-trash"></i> Excluir Minha Conta
+                            </button>
+                            <button class="btn-outline" onclick="fazerLogout()" style="border-color: #dc3545; color: #dc3545;">
+                                <i class="bi bi-box-arrow-right"></i> Sair da Conta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3><i class="bi bi-cpu"></i> ISPC-Eletrónicos</h3>
+                    <p>Sua loja de tecnologia em Angola com foco nos estudantes do ISPCAÁLA.</p>
+                </div>
+                <div>
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="pcs-gamer.html">PCs Gamer</a></li>
+                        <li><a href="notebooks.html">Notebooks</a></li>
+                        <li><a href="monitores.html">Monitores</a></li>
+                        <li><a href="perifericos.html">Periféricos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Institucional</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Garantia</a></li>
+                        <li><a href="#">Termos e Condições</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Formas de Pagamento</h4>
+                    <p><i class="bi bi-phone"></i> Multicaixa Express</p>
+                    <p><i class="bi bi-bank"></i> Transferência Bancária</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ISPC-Eletrónicos - Todos os direitos reservados</p>
+                <p> Huambo, Angola |  Parceiro ISPCAÁLA</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/244956352826" class="whatsapp-float" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Carrinho Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3> Carrinho</h3>
+            <button class="close-cart"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0,00 Kz</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn">
+                <i class="bi bi-whatsapp"></i> Finalizar Compra
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <script src="carrinho.js"></script>
+    <script>
+        // ============================================
+        // VARIÁVEIS GLOBAIS
+        // ============================================
+        let usuarioAtual = null;
+        let modoEdicao = false;
+
+        // ============================================
+        // FUNÇÃO PARA ATUALIZAR O NOME DO USUÁRIO NO HEADER
+        // ============================================
+        function atualizarNomeUsuarioHeader() {
+            const usuario = JSON.parse(localStorage.getItem('angolaTechUser'));
+            const userBtnText = document.getElementById('userBtnText');
+            const userBtn = document.getElementById('userBtn');
+            
+            if (usuario && userBtnText) {
+                userBtnText.textContent = usuario.nome.split(' ')[0];
+                if (userBtn) {
+                    userBtn.innerHTML = `<i class="bi bi-person-check"></i> <span id="userBtnText">${usuario.nome.split(' ')[0]}</span>`;
+                    userBtn.onclick = function() {
+                        window.location.href = 'perfil.html';
+                    };
+                }
+            } else {
+                if (userBtnText) {
+                    userBtnText.textContent = 'Entrar';
+                }
+                if (userBtn) {
+                    userBtn.innerHTML = `<i class="bi bi-person-circle"></i> <span id="userBtnText">Entrar</span>`;
+                    userBtn.onclick = function() {
+                        window.location.href = 'login.html';
+                    };
+                }
+            }
+        }
+
+        // ============================================
+        // CARREGAR DADOS DO USUÁRIO
+        // ============================================
+        function carregarPerfil() {
+            usuarioAtual = JSON.parse(localStorage.getItem('angolaTechUser'));
+            
+            if (!usuarioAtual) {
+                // Redirecionar para login se não estiver logado
+                alert('Você precisa estar logado para acessar seu perfil!');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Preencher dados
+            document.getElementById('perfilNome').textContent = usuarioAtual.nome;
+            document.getElementById('perfilEmail').textContent = usuarioAtual.email;
+            
+            // Inicial do nome no avatar
+            const inicial = usuarioAtual.nome.charAt(0).toUpperCase();
+            document.querySelector('.perfil-avatar i').textContent = inicial;
+            document.querySelector('.perfil-avatar i').style.fontSize = '40px';
+            document.querySelector('.perfil-avatar i').style.fontStyle = 'normal';
+            document.querySelector('.perfil-avatar i').style.fontWeight = 'bold';
+            
+            // Badge ISPCAÁLA
+            if (usuarioAtual.ispcaala) {
+                document.getElementById('perfilBadge').style.display = 'inline-block';
+            }
+            
+            // Informações detalhadas
+            document.getElementById('displayNomeCompleto').textContent = usuarioAtual.nome;
+            document.getElementById('displayEmailPerfil').textContent = usuarioAtual.email;
+            
+            // Data de cadastro
+            if (usuarioAtual.dataCadastro) {
+                const data = new Date(usuarioAtual.dataCadastro);
+                document.getElementById('displayDataCadastro').textContent = data.toLocaleDateString('pt-AO');
+            } else {
+                document.getElementById('displayDataCadastro').textContent = 'Não informada';
+            }
+            
+            // Preencher formulário de edição
+            document.getElementById('editNome').value = usuarioAtual.nome;
+            document.getElementById('editEmail').value = usuarioAtual.email;
+            
+            // Atualizar header
+            atualizarNomeUsuarioHeader();
+            
+            // Carregar pedidos (simulados)
+            carregarPedidos();
+        }
+
+        // ============================================
+        // CARREGAR PEDIDOS (SIMULADOS)
+        // ============================================
+        function carregarPedidos() {
+            const container = document.getElementById('listaPedidos');
+            
+            // Verificar se há pedidos no localStorage
+            let pedidos = JSON.parse(localStorage.getItem('angolaTechPedidos')) || [];
+            
+            // Se não houver pedidos, mostrar mensagem
+            if (pedidos.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-box"></i>
+                        <h3>Nenhum pedido encontrado</h3>
+                        <p>Você ainda não realizou nenhuma compra. <a href="index.html" style="color: #FF4500;">Comece a comprar agora!</a></p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Mostrar pedidos
+            container.innerHTML = pedidos.map(pedido => `
+                <div class="pedido-card">
+                    <div class="pedido-info">
+                        <span><strong>Pedido #${pedido.id}</strong></span>
+                        <span><strong>Data:</strong> ${pedido.data}</span>
+                        <span><strong>Total:</strong> ${pedido.total} Kz</span>
+                        <span><strong>Itens:</strong> ${pedido.itens}</span>
+                    </div>
+                    <div>
+                        <span class="status-badge ${pedido.status}">${pedido.statusTexto}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================================
+        // ALTERNAR ABAS
+        // ============================================
+        function mostrarAba(aba) {
+            // Esconder todas as abas
+            document.querySelectorAll('.perfil-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.perfil-menu-btn').forEach(b => b.classList.remove('active'));
+            
+            // Mostrar a aba selecionada
+            document.getElementById('aba' + aba.charAt(0).toUpperCase() + aba.slice(1)).classList.add('active');
+            
+            // Marcar o botão correspondente
+            document.querySelectorAll('.perfil-menu-btn').forEach(btn => {
+                if (btn.textContent.includes(aba === 'dados' ? 'Meus Dados' : 
+                                           aba === 'pedidos' ? 'Meus Pedidos' : 'Configurações')) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // ============================================
+        // HABILITAR EDIÇÃO
+        // ============================================
+        function habilitarEdicao() {
+            modoEdicao = true;
+            document.getElementById('formEdicao').style.display = 'block';
+            document.getElementById('editNome').disabled = false;
+            document.getElementById('editNome').focus();
+            
+            // Rolar para o formulário
+            document.getElementById('formEdicao').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ============================================
+        // CANCELAR EDIÇÃO
+        // ============================================
+        function cancelarEdicao() {
+            modoEdicao = false;
+            document.getElementById('formEdicao').style.display = 'none';
+            document.getElementById('editNome').disabled = true;
+            
+            // Restaurar valor original
+            document.getElementById('editNome').value = usuarioAtual.nome;
+            document.getElementById('editSenha').value = '';
+            document.getElementById('editConfirmarSenha').value = '';
+        }
+
+        // ============================================
+        // SALVAR EDIÇÃO
+        // ============================================
+        function salvarEdicao() {
+            const novoNome = document.getElementById('editNome').value.trim();
+            const novaSenha = document.getElementById('editSenha').value;
+            const confirmarSenha = document.getElementById('editConfirmarSenha').value;
+            
+            if (!novoNome || novoNome.length < 3) {
+                alert(' O nome deve ter pelo menos 3 caracteres!');
+                document.getElementById('editNome').focus();
+                return;
+            }
+            
+            // Verificar senha
+            if (novaSenha && novaSenha.length < 6) {
+                alert(' A nova senha deve ter pelo menos 6 caracteres!');
+                document.getElementById('editSenha').focus();
+                return;
+            }
+            
+            if (novaSenha && novaSenha !== confirmarSenha) {
+                alert(' As senhas não são iguais!');
+                document.getElementById('editConfirmarSenha').focus();
+                return;
+            }
+            
+            // Atualizar usuário
+            const usuarios = JSON.parse(localStorage.getItem('angolaTechUsuarios')) || [];
+            const index = usuarios.findIndex(u => u.email === usuarioAtual.email);
+            
+            if (index !== -1) {
+                usuarios[index].nome = novoNome;
+                if (novaSenha) {
+                    usuarios[index].senha = novaSenha;
+                }
+                localStorage.setItem('angolaTechUsuarios', JSON.stringify(usuarios));
+                
+                // Atualizar sessão atual
+                usuarioAtual.nome = novoNome;
+                if (novaSenha) {
+                    usuarioAtual.senha = novaSenha;
+                }
+                localStorage.setItem('angolaTechUser', JSON.stringify(usuarioAtual));
+                localStorage.setItem('angolaTechName', novoNome.split(' ')[0]);
+                
+                // Atualizar interface
+                document.getElementById('perfilNome').textContent = novoNome;
+                document.getElementById('displayNomeCompleto').textContent = novoNome;
+                document.querySelector('.perfil-avatar i').textContent = novoNome.charAt(0).toUpperCase();
+                
+                // Atualizar header
+                atualizarNomeUsuarioHeader();
+                
+                alert(' Dados atualizados com sucesso!');
+                cancelarEdicao();
+            } else {
+                alert('❌ Erro ao atualizar dados. Tente novamente.');
+            }
+        }
+
+        // ============================================
+        // FAZER LOGOUT
+        // ============================================
+        function fazerLogout() {
+            if (confirm('Tem certeza que deseja sair da sua conta?')) {
+                localStorage.removeItem('angolaTechUser');
+                localStorage.removeItem('angolaTechLoggedIn');
+                localStorage.removeItem('angolaTechName');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // ============================================
+        // CONFIRMAR EXCLUSÃO DE CONTA
+        // ============================================
+        function confirmarExcluirConta() {
+            const confirmacao = confirm(
+                ' ATENÇÃO: Esta ação é irreversível!\n\n' +
+                'Você realmente deseja excluir sua conta permanentemente?\n' +
+                'Todos os seus dados serão removidos.'
+            );
+            
+            if (confirmacao) {
+                const senha = prompt('Digite sua senha para confirmar a exclusão:');
+                
+                if (senha === usuarioAtual.senha) {
+                    // Remover usuário
+                    let usuarios = JSON.parse(localStorage.getItem('angolaTechUsuarios')) || [];
+                    usuarios = usuarios.filter(u => u.email !== usuarioAtual.email);
+                    localStorage.setItem('angolaTechUsuarios', JSON.stringify(usuarios));
+                    
+                    // Remover sessão
+                    localStorage.removeItem('angolaTechUser');
+                    localStorage.removeItem('angolaTechLoggedIn');
+                    localStorage.removeItem('angolaTechName');
+                    
+                    alert(' Sua conta foi excluída com sucesso.');
+                    window.location.href = 'index.html';
+                } else if (senha !== null) {
+                    alert(' Senha incorreta! A exclusão foi cancelada.');
+                }
+            }
+        }
+
+        // ============================================
+        // ATUALIZAR CONTADOR DO CARRINHO
+        // ============================================
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('angolaTechCart')) || [];
+            const count = carrinho.reduce((total, item) => total + item.quantidade, 0);
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                cartCount.textContent = count;
+            }
+        }
+
+        // ============================================
+        // INICIALIZAR
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarPerfil();
+            atualizarContadorCarrinho();
+            
+            // Carrinho sidebar
+            const cartBtn = document.getElementById('cartBtn');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const closeCartBtn = document.querySelector('.close-cart');
+            
+            if (cartBtn) {
+                cartBtn.addEventListener('click', () => {
+                    if (cartSidebar) cartSidebar.classList.add('open');
+                    if (cartOverlay) cartOverlay.classList.add('show');
+                });
+            }
+            
+            if (closeCartBtn) {
+                closeCartBtn.addEventListener('click', () => {
+                    if (cartSidebar) cartSidebar.classList.remove('open');
+                    if (cartOverlay) cartOverlay.classList.remove('show');
+                });
+            }
+            
+            if (cartOverlay) {
+                cartOverlay.addEventListener('click', () => {
+                    if (cartSidebar) cartSidebar.classList.remove('open');
+                    if (cartOverlay) cartOverlay.classList.remove('show');
+                });
+            }
+            
+            // Checkout
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', finalizarCompra);
+            }
+        });
+        
+        // Atualizar contador a cada 2 segundos
+        setInterval(atualizarContadorCarrinho, 2000);
+    </script>
+</body>
+</html>

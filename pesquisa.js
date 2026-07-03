@@ -19,7 +19,6 @@ if (searchInput) {
     searchInput.addEventListener('input', function() {
         const termo = this.value.trim();
         
-        // Mostrar/ocultar botão de limpar
         if (searchClear) {
             if (termo.length > 0) {
                 searchClear.classList.add('visible');
@@ -28,11 +27,9 @@ if (searchInput) {
             }
         }
         
-        // Limpar timeout anterior
         clearTimeout(searchTimeout);
         
         if (termo.length >= 2) {
-            // Aguardar 300ms antes de pesquisar (evita muitas chamadas)
             searchTimeout = setTimeout(() => {
                 mostrarSugestoes(termo);
             }, 300);
@@ -41,7 +38,6 @@ if (searchInput) {
         }
     });
     
-    // Ao focar, mostrar sugestões se já tiver texto
     searchInput.addEventListener('focus', function() {
         const termo = this.value.trim();
         if (termo.length >= 2) {
@@ -49,7 +45,6 @@ if (searchInput) {
         }
     });
     
-    // Enter para pesquisar
     searchInput.addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
             realizarPesquisa();
@@ -71,17 +66,16 @@ function mostrarSugestoes(termo) {
     
     const termoLower = termo.toLowerCase();
     
-    // Filtrar produtos
     const resultados = produtos.filter(produto => 
         produto.nome.toLowerCase().includes(termoLower) || 
         produto.descricao.toLowerCase().includes(termoLower) ||
         (produto.categoria && produto.categoria.toLowerCase().includes(termoLower))
-    ).slice(0, 6); // Máximo 6 sugestões
+    ).slice(0, 6);
     
     if (resultados.length === 0) {
         searchDropdown.innerHTML = `
             <div class="search-no-results">
-                <i class="fas fa-search"></i>
+                <i class="bi bi-search"></i>
                 <p>Nenhum produto encontrado para "${termo}"</p>
                 <p style="font-size: 12px; margin-top: 5px;">Pressione Enter para buscar em todas as categorias</p>
             </div>
@@ -106,7 +100,7 @@ function mostrarSugestoes(termo) {
             `).join('')}
             <div style="padding: 10px; text-align: center; border-top: 1px solid #f0f0f0;">
                 <button onclick="realizarPesquisa()" style="background: #FF4500; color: white; border: none; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 13px;">
-                    <i class="fas fa-search"></i> Ver todos os resultados
+                    <i class="bi bi-search"></i> Ver todos os resultados
                 </button>
             </div>
         `;
@@ -129,12 +123,12 @@ function formatPricePesquisa(price) {
 // Obter nome da categoria
 function getCategoriaNome(categoria) {
     const nomes = {
-        'gamer': '🎮 PC Gamer',
-        'notebook': '💻 Notebook',
-        'monitor': '🖥️ Monitor',
-        'periferico': '⌨️ Periférico',
-        'acessorio': '🎧 Acessório',
-        'componente': '🔧 Componente'
+        'gamer': ' PC Gamer',
+        'notebook': ' Notebook',
+        'monitor': ' Monitor',
+        'periferico': ' Periférico',
+        'acessorio': ' Acessório',
+        'componente': ' Componente'
     };
     return nomes[categoria] || categoria || 'Produto';
 }
@@ -144,7 +138,6 @@ function selecionarProdutoPesquisa(id) {
     searchDropdown.classList.remove('active');
     const produto = produtos.find(p => p.id === id);
     if (produto) {
-        // Redirecionar para a página da categoria
         const paginas = {
             'gamer': 'pcs-gamer.html',
             'notebook': 'notebooks.html',
@@ -155,7 +148,6 @@ function selecionarProdutoPesquisa(id) {
         };
         const pagina = paginas[produto.categoria] || 'index.html';
         
-        // Salvar ID para destacar na página
         sessionStorage.setItem('produtoDestaque', id);
         window.location.href = pagina;
     }
@@ -181,7 +173,6 @@ function realizarPesquisa() {
         (produto.categoria && produto.categoria.toLowerCase().includes(termoLower))
     );
     
-    // Esconder categorias e mostrar resultados
     if (categoriasSection) categoriasSection.style.display = 'none';
     if (searchResultsSection) searchResultsSection.style.display = 'block';
     if (searchResultsTitle) searchResultsTitle.textContent = `Resultados para "${termo}" (${resultados.length} encontrados)`;
@@ -190,7 +181,7 @@ function realizarPesquisa() {
         if (resultados.length === 0) {
             produtosGridSearch.innerHTML = `
                 <div class="search-empty-state" style="grid-column: 1/-1;">
-                    <i class="fas fa-search"></i>
+                    <i class="bi bi-search"></i>
                     <h3>Nenhum produto encontrado</h3>
                     <p>Tente pesquisar com outras palavras: "gamer", "notebook", "monitor", "teclado", "mouse"...</p>
                 </div>
@@ -208,9 +199,9 @@ function realizarPesquisa() {
                         <div class="produto-preco">${formatPricePesquisa(produto.preco)}</div>
                         ${produto.precoAntigo ? `<div class="preco-antigo">De: ${formatPricePesquisa(produto.precoAntigo)}</div>` : ''}
                         <div class="parcelamento">${produto.parcela}</div>
-                        <div class="garantia"><i class="fas fa-shield-alt"></i> Garantia de 6 meses</div>
+                        <div class="garantia"><i class="bi bi-shield-check"></i> Garantia de 6 meses</div>
                         <button class="btn-comprar" onclick="adicionarAoCarrinho(${produto.id}, '${produto.nome}', ${produto.preco}, '${produto.imagem}')">
-                            <i class="fas fa-cart-plus"></i> Comprar
+                            <i class="bi bi-cart-plus"></i> Comprar
                         </button>
                     </div>
                 </div>
@@ -218,12 +209,10 @@ function realizarPesquisa() {
         }
     }
     
-    // Rolar para os resultados
     if (searchResultsSection) {
         searchResultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     
-    // Fechar dropdown
     if (searchDropdown) searchDropdown.classList.remove('active');
 }
 
@@ -249,7 +238,6 @@ function fecharResultadosPesquisa() {
 
 // Inicializar
 document.addEventListener('DOMContentLoaded', function() {
-    // Verificar se veio de uma pesquisa
     const termoSalvo = sessionStorage.getItem('termoPesquisa');
     if (termoSalvo && searchInput) {
         searchInput.value = termoSalvo;
@@ -257,10 +245,8 @@ document.addEventListener('DOMContentLoaded', function() {
         sessionStorage.removeItem('termoPesquisa');
     }
     
-    // Verificar produto destaque
     const produtoDestaque = sessionStorage.getItem('produtoDestaque');
     if (produtoDestaque) {
-        // Rolar até o produto
         setTimeout(() => {
             const cards = document.querySelectorAll('.produto-card');
             cards.forEach(card => {
@@ -271,4 +257,4 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-console.log('🔍 Sistema de Pesquisa ISPC-Eletrónicos carregado!');
+console.log(' Sistema de Pesquisa ISPC-Eletrónicos carregado!');

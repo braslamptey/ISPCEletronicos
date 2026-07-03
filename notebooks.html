@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notebooks | ISPC-Eletrónicos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="top-banner">
         <div class="container">
-            <p>🎓 ESTUDANTE ISPCAÁLA TEM 10% OFF • PARCELE EM 3X • GARANTIA 6 MESES</p>
+            <p> ESTUDANTE ISPCAÁLA TEM 10% OFF • PARCELE EM 3X • GARANTIA 6 MESES</p>
         </div>
     </div>
 
@@ -18,17 +19,17 @@
         <div class="container">
             <div class="header-row">
                 <a href="index.html" class="logo">
-                    <i class="fas fa-microchip"></i>
+                    <i class="bi bi-cpu"></i>
                     <span>ISPC<span class="logo-highlight">Eletrónicos</span></span>
                 </a>
                 <div class="header-actions">
-                    <a href="index.html" class="user-btn"><i class="fas fa-home"></i> <span>Início</span></a>
-                    <button class="user-btn" onclick="window.location.href='login.html'">
-                        <i class="fas fa-user-circle"></i>
-                        <span>Entrar</span>
+                    <a href="index.html" class="user-btn"><i class="bi bi-house"></i> <span>Início</span></a>
+                    <button class="user-btn" id="userBtn">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="userBtnText">Entrar</span>
                     </button>
                     <button class="cart-btn" id="cartBtn">
-                        <i class="fas fa-shopping-cart"></i>
+                        <i class="bi bi-cart"></i>
                         <span class="cart-count" id="cartCount">0</span>
                     </button>
                 </div>
@@ -37,7 +38,7 @@
     </header>
 
     <div class="produtos-header">
-        <h1>💻 Notebooks</h1>
+        <h1> Notebooks</h1>
         <p>Mobilidade e performance para o ISPCAÁLA</p>
     </div>
 
@@ -48,15 +49,15 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2024 Angola Tech Store | 🎓 Parceiro ISPCAÁLA</p>
+                <p>&copy; 2024 ISPC-Eletrónicos |  Parceiro ISPCAÁLA</p>
             </div>
         </div>
     </footer>
 
     <div class="cart-sidebar" id="cartSidebar">
         <div class="cart-header">
-            <h3>🛒 Carrinho</h3>
-            <button class="close-cart">&times;</button>
+            <h3> Carrinho</h3>
+            <button class="close-cart"><i class="bi bi-x-lg"></i></button>
         </div>
         <div class="cart-items" id="cartItems"></div>
         <div class="cart-footer">
@@ -65,94 +66,123 @@
                 <span id="cartTotal">0,00 Kz</span>
             </div>
             <button class="btn-checkout" id="checkoutBtn">
-                <i class="fab fa-whatsapp"></i> Finalizar Compra
+                <i class="bi bi-whatsapp"></i> Finalizar Compra
             </button>
         </div>
     </div>
     <div class="cart-overlay" id="cartOverlay"></div>
 
     <a href="https://wa.me/244928533396" class="whatsapp-float" target="_blank">
-        <i class="fab fa-whatsapp"></i>
+        <i class="bi bi-whatsapp"></i>
     </a>
 
     <script src="carrinho.js"></script>
     <script>
+        // ============================================
+        // FUNÇÃO PARA ATUALIZAR O NOME DO USUÁRIO
+        // ============================================
+        function atualizarNomeUsuario() {
+    const usuario = JSON.parse(localStorage.getItem('angolaTechUser'));
+    const userBtnText = document.getElementById('userBtnText');
+    const userBtn = document.getElementById('userBtn');
+    
+    if (usuario && userBtnText) {
+        userBtnText.textContent = usuario.nome.split(' ')[0];
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="bi bi-person-check"></i> <span id="userBtnText">${usuario.nome.split(' ')[0]}</span>`;
+            userBtn.onclick = function() {
+                window.location.href = 'perfil.html';
+            };
+        }
+    } else {
+        if (userBtnText) {
+            userBtnText.textContent = 'Entrar';
+        }
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="bi bi-person-circle"></i> <span id="userBtnText">Entrar</span>`;
+            userBtn.onclick = function() {
+                window.location.href = 'login.html';
+            };
+        }
+    }
+}
+
+        // ============================================
+        // PRODUTOS
+        // ============================================
         const produtos = [
             {
                 id: 5,
                 nome: "Notebook Gamer Aorus",
                 preco: 689999.00,
-                
                 parcela: "3x de 230.000,00 Kz",
                 descricao: "i7 11800H, RTX 3050, 16GB RAM, SSD 512GB, Tela 144Hz",
                 imagem: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300&h=200&fit=crop",
-                badge: "⭐ Recomendado"
+                badge: " Recomendado"
             },
             {
                 id: 6,
                 nome: "Notebook Dell Inspiron",
                 preco: 349999.00,
-                
                 parcela: "3x de 116.666,33 Kz",
                 descricao: "i5 11ª Geração, 8GB RAM, SSD 256GB, Tela 15.6 FHD",
                 imagem: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300&h=200&fit=crop",
                 badge: null
             },
-             {
+            {
                 id: 6,
                 nome: "Laptop HP Victus 15",
                 preco: 1094400.00,
-                
                 parcela: "3x de 364.800,00 Kz",
                 descricao: "i7-13620H-16GB-512GB-SSD-M-2-PCI-E-Win11-RTX5050",
                 imagem: "https://a.allegroimg.com/original/118a4b/aaebc5da4d43b74db886402fee92/Laptop-HP-VICTUS-15-i7-13620H-16GB-512GB-SSD-M-2-PCI-E-Win11-RTX5050",
                 badge: null
             },
             {
-    id: 21,
-    nome: "MacBook Air M1",
-    preco: 599999.00,
-    parcela: "3x de 200.000,00 Kz",
-    descricao: "Chip M1, 8GB RAM, SSD 256GB, Tela Retina 13.3\"",
-    imagem: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=300&h=200&fit=crop",
-    badge: "🍎 Apple"
-},
-{
-    id: 22,
-    nome: "Notebook Lenovo IdeaPad 3",
-    preco: 289999.00,
-    parcela: "3x de 96.666,33 Kz",
-    descricao: "Ryzen 7 5700U, 12GB RAM, SSD 512GB, Tela 15.6\"",
-    imagem: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300&h=200&fit=crop",
-    badge: "💼 Estudante"
-},
-{
-    id: 23,
-    nome: "Notebook Acer Nitro 5",
-    preco: 529999.00,
-    parcela: "3x de 176.666,33 Kz",
-    descricao: "i5 12500H, RTX 3050Ti, 16GB, SSD 512GB, 144Hz",
-    imagem: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300&h=200&fit=crop",
-    badge: "🎮 Gamer"
-},
-{
-    id: 24,
-    nome: "Notebook Samsung Galaxy Book2",
-    preco: 449999.00,
-    parcela: "3x de 150.000,00 Kz",
-    descricao: "i7 1255U, 16GB RAM, SSD 512GB, Tela 15.6\" FHD",
-    imagem: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=300&h=200&fit=crop",
-    badge: "✨ Premium"
-},
-{
-    id: 25,
-    nome: "Chromebook Acer Spin 311",
-    preco: 189999.00,
-    parcela: "3x de 63.333,00 Kz",
-    descricao: "MediaTek, 4GB RAM, 64GB eMMC, Tela 11.6\" Touch",
-    imagem: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=300&h=200&fit=crop",
-    badge: "📚 Básico"
-}
+                id: 21,
+                nome: "MacBook Air M1",
+                preco: 599999.00,
+                parcela: "3x de 200.000,00 Kz",
+                descricao: "Chip M1, 8GB RAM, SSD 256GB, Tela Retina 13.3\"",
+                imagem: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=300&h=200&fit=crop",
+                badge: " Apple"
+            },
+            {
+                id: 22,
+                nome: "Notebook Lenovo IdeaPad 3",
+                preco: 289999.00,
+                parcela: "3x de 96.666,33 Kz",
+                descricao: "Ryzen 7 5700U, 12GB RAM, SSD 512GB, Tela 15.6\"",
+                imagem: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300&h=200&fit=crop",
+                badge: " Estudante"
+            },
+            {
+                id: 23,
+                nome: "Notebook Acer Nitro 5",
+                preco: 529999.00,
+                parcela: "3x de 176.666,33 Kz",
+                descricao: "i5 12500H, RTX 3050Ti, 16GB, SSD 512GB, 144Hz",
+                imagem: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300&h=200&fit=crop",
+                badge: " Gamer"
+            },
+            {
+                id: 24,
+                nome: "Notebook Samsung Galaxy Book2",
+                preco: 449999.00,
+                parcela: "3x de 150.000,00 Kz",
+                descricao: "i7 1255U, 16GB RAM, SSD 512GB, Tela 15.6\" FHD",
+                imagem: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=300&h=200&fit=crop",
+                badge: " Premium"
+            },
+            {
+                id: 25,
+                nome: "Chromebook Acer Spin 311",
+                preco: 189999.00,
+                parcela: "3x de 63.333,00 Kz",
+                descricao: "MediaTek, 4GB RAM, 64GB eMMC, Tela 11.6\" Touch",
+                imagem: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=300&h=200&fit=crop",
+                badge: " Básico"
+            }
         ];
 
         function renderizarProdutos() {
@@ -169,16 +199,23 @@
                         <div class="produto-preco">${produto.preco.toLocaleString('pt-AO')} Kz</div>
                         ${produto.precoAntigo ? `<div class="preco-antigo">De: ${produto.precoAntigo.toLocaleString('pt-AO')} Kz</div>` : ''}
                         <div class="parcelamento">${produto.parcela}</div>
-                        <div class="garantia"><i class="fas fa-shield-alt"></i> Garantia de 6 meses</div>
+                        <div class="garantia"><i class="bi bi-shield-check"></i> Garantia de 6 meses</div>
                         <button class="btn-comprar" onclick="adicionarAoCarrinho(${produto.id}, '${produto.nome}', ${produto.preco}, '${produto.imagem}')">
-                            <i class="fas fa-cart-plus"></i> Comprar
+                            <i class="bi bi-cart-plus"></i> Comprar
                         </button>
                     </div>
                 </div>
             `).join('');
         }
 
-        document.addEventListener('DOMContentLoaded', renderizarProdutos);
+        // ============================================
+        // INICIALIZAR
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+    atualizarNomeUsuario();
+    renderizarProdutos();
+    atualizarContadorCarrinho();
+});
     </script>
 </body>
 </html>

@@ -27,10 +27,9 @@ function adicionarAoCarrinho(id, nome, preco, imagem) {
     atualizarContadorCarrinho();
     renderizarCarrinho();
     
-    // Notificação animada
     const notification = document.createElement('div');
     notification.className = 'notification';
-    notification.innerHTML = '<i class="fas fa-check-circle"></i> ' + nome + ' adicionado ao carrinho!';
+    notification.innerHTML = '<i class="bi bi-check-circle"></i> ' + nome + ' adicionado ao carrinho!';
     document.body.appendChild(notification);
     setTimeout(() => notification.remove(), 3000);
 }
@@ -97,7 +96,7 @@ function renderizarCarrinho() {
                     <button onclick="alterarQuantidade(${item.id}, -1)">-</button>
                     <span>${item.quantidade}</span>
                     <button onclick="alterarQuantidade(${item.id}, 1)">+</button>
-                    <button onclick="removerDoCarrinho(${item.id})" style="margin-left:10px; background:#dc3545; color:white; border:none; border-radius:50%; width:25px; height:25px; cursor:pointer;">✕</button>
+                    <button onclick="removerDoCarrinho(${item.id})" style="margin-left:10px; background:#dc3545; color:white; border:none; border-radius:50%; width:25px; height:25px; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
                 </div>
             </div>
         </div>
@@ -135,7 +134,6 @@ function finalizarCompra() {
     
     let total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
     
-    // Aplicar desconto ISPCAÁLA
     if (usuario.ispcaala) {
         const desconto = total * 0.10;
         total = total - desconto;
@@ -148,17 +146,39 @@ function finalizarCompra() {
     mensagem += '• Transferência Bancária%0A%0A';
     mensagem += '📍 *Endereço para Entrega:*%0A';
     mensagem += 'Digite seu endereço completo...%0A%0A';
-    mensagem += '📞 *Contato:* 928 533 396';
+    mensagem += '📞 *Contato:* 956 352 826';
     
-    window.open(`https://wa.me/244928533396?text=${mensagem}`, '_blank');
+    window.open(`https://wa.me/244956352826?text=${mensagem}`, '_blank');
+}
+
+// ============================================
+// FUNÇÃO PARA ATUALIZAR O NOME DO USUÁRIO
+// ============================================
+function atualizarNomeUsuarioGlobal() {
+    const usuario = JSON.parse(localStorage.getItem('angolaTechUser'));
+    const userBtn = document.getElementById('userBtn');
+    const userBtnText = document.getElementById('userBtnText');
+    
+    if (usuario && userBtn) {
+        const nome = usuario.nome.split(' ')[0];
+        userBtn.innerHTML = `<i class="bi bi-person-check"></i> <span id="userBtnText">${nome}</span>`;
+        userBtn.onclick = function() {
+            window.location.href = 'perfil.html';
+        };
+    } else if (userBtn) {
+        userBtn.innerHTML = `<i class="bi bi-person-circle"></i> <span id="userBtnText">Entrar</span>`;
+        userBtn.onclick = function() {
+            window.location.href = 'login.html';
+        };
+    }
 }
 
 // Event Listeners
 document.addEventListener('DOMContentLoaded', () => {
     atualizarContadorCarrinho();
     renderizarCarrinho();
+    atualizarNomeUsuarioGlobal();
     
-    // Carrinho sidebar
     const cartBtn = document.getElementById('cartBtn');
     const cartSidebar = document.getElementById('cartSidebar');
     const cartOverlay = document.getElementById('cartOverlay');
@@ -185,19 +205,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
-    // Checkout
     const checkoutBtn = document.getElementById('checkoutBtn');
     if (checkoutBtn) {
         checkoutBtn.addEventListener('click', finalizarCompra);
-    }
-    
-    // Atualizar nome do usuário nos botões
-    const usuario = JSON.parse(localStorage.getItem('angolaTechUser'));
-    if (usuario) {
-        const userBtns = document.querySelectorAll('#userBtn');
-        userBtns.forEach(btn => {
-            btn.innerHTML = `<i class="fas fa-user-check"></i> <span>${usuario.nome.split(' ')[0]}</span>`;
-        });
     }
 });
 
